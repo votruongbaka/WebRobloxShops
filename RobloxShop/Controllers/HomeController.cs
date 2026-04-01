@@ -1,8 +1,11 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RobloxShop.Models;
+using Microsoft.Data.SqlClient; // Thêm dòng này
+using Dapper;
 using MailKit.Net.Smtp;
 using MimeKit;
+using Microsoft.Extensions.Configuration;
 
 namespace RobloxShop.Controllers
 {
@@ -85,7 +88,19 @@ public IActionResult SendContact(string name, string phone, string message)
         }
         public IActionResult listaccR()
         {
-            return View();
+            string connectionString = "Server=127.0.0.1,1433;Database=WebDATA;Trusted_Connection=True;TrustServerCertificate=True";
+
+    using (var connection = new SqlConnection(connectionString))
+    {
+        // 2. Viết câu lệnh SQL để lấy dữ liệu
+        string sql = "SELECT * FROM Accounts WHERE IsSold = 0";
+        
+        // 3. Dùng Dapper để map dữ liệu vào Model (Đảm bảo bạn đã có class AccountModel)
+        var accounts = connection.Query<account>(sql).ToList();
+        
+        // 4. Trả về View kèm danh sách tài khoản
+        return View(accounts);
+    }
         }
         public IActionResult Account()
         {

@@ -1,10 +1,12 @@
+@model IEnumerable<RobloxShop.Models.account>
+
 <div class="container mt-4">
     <h2 class="shop-section-title" style="color: #ff4081; border-left: 5px solid #ff4081; padding-left: 15px;">
         Bán Acc Blox Fruit
     </h2>
     
     <div class="filter-bar d-flex justify-content-between align-items-center mb-4">
-        <span>725 sản phẩm</span>
+        <span>@Model.Count() sản phẩm</span>
         <select class="form-select" style="width: auto;">
             <option>Sắp xếp theo: Mới nhất</option>
             <option>Giá từ thấp đến cao</option>
@@ -13,28 +15,35 @@
     </div>
 
     <div class="row">
-        <div class="col-md-3 mb-4">
-            <div class="card service-card position-relative">
-                <span class="badge-category">-35%</span>
-                <img src="/images/anh1.webp" class="card-img-top" alt="Blox Fruit Acc">
-                
-                <div class="card-body">
-                    <h5 class="card-title text-white">Bán Acc Blox Fruit</h5>
-                    <p class="acc-id" style="font-size: 0.8rem; color: #adb5bd;">ID: #YIQ1922019</p>
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card service-card position-relative h-100 shadow-sm" style="background: #212529; border: 1px solid #343a40;">
+                    <span class="badge-category" style="position: absolute; top: 10px; left: 10px; background: #ff4081; color: white; padding: 2px 8px; border-radius: 4px;">-35%</span>
                     
-                    <div class="acc-stats mb-2" style="font-size: 0.85rem;">
-                        <span>Game: Blox Fruits</span> <br>
-                        <span>GamePass: Không</span>
-                    </div>
+                    <img src="@item.ImageUrl" class="card-img-top" alt="Blox Fruit Acc" onerror="this.src='/images/default.webp'">
+                    
+                    <div class="card-body">
+                        <h5 class="card-title text-white">@item.Username</h5>
+                        <p class="acc-id" style="font-size: 0.8rem; color: #adb5bd;">ID: #@item.Id</p>
+                        
+                        <div class="acc-stats mb-2" style="font-size: 0.85rem; color: #fff;">
+                            <span>Mô tả: @item.Description</span> <br>
+                            <span>Trạng thái: Trắng thông tin</span>
+                        </div>
 
-                    <div class="price-section d-flex gap-2 align-items-center">
-                        <span class="product-price" style="color: #ff4081; font-size: 1.2rem; font-weight: bold;">169.000đ</span>
-                        <span class="old-price text-muted" style="text-decoration: line-through; font-size: 0.9rem;">260.000đ</span>
-                    </div>
+                        <div class="price-section d-flex gap-2 align-items-center">
+                            <span class="product-price" style="color: #ff4081; font-size: 1.2rem; font-weight: bold;">
+                                @item.Price.ToString("N0")đ
+                            </span>
+                        </div>
 
-                    <a href="/Home/account" class="btn btn-buy-now w-100 mt-3">XEM CHI TIẾT</a>
+                        <a href="/Home/Account/@item.Id" class="btn btn-buy-now w-100 mt-3" style="background: #ff4081; color: white; border: none; font-weight: bold;">
+                            XEM CHI TIẾT
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-        </div>
+        }
+    </div>
 </div>
