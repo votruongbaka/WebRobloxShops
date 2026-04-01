@@ -1,0 +1,41 @@
+@model List<CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="container mt-5 text-white">
+    <h2>Giỏ hàng của bạn</h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <table class="table table-dark">
+            <thead>
+                <tr>
+                    <th>Tên gói</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Price.ToString("N0") VNĐ</td>
+                        <td>@item.Quantity</td>
+                        <td>
+                            <a asp-controller="Cart" asp-action="Remove" asp-route-id="@item.ProductId" class="btn btn-danger btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-warning">Giỏ hàng của bạn đang trống.</div>
+        <a href="/" class="btn btn-primary">Tiếp tục mua sắm</a>
+    }
+</div>

@@ -1,0 +1,98 @@
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h2 class="shop-section-title mb-4" style="color: #ff4081; border-left: 5px solid #ff4081; padding-left: 15px; text-transform: uppercase; font-weight: 800;">
+                Liên hệ hỗ trợ
+            </h2>
+
+            <div class="card service-card p-4" style="background-color: #252525; border: 1px solid #333; border-radius: 15px;">
+                <div class="row">
+                    <div class="col-md-5 border-end" style="border-color: #444 !important;">
+                        <h4 class="text-white mb-4">Kết nối với chúng tôi</h4>
+                        
+                        <div class="contact-item d-flex align-items-center mb-4">
+                            <div class="icon-circle me-3">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div>
+                                <p class="mb-0 text-muted">Facebook Fanpage</p>
+                                <a href="https://www.facebook.com/vo.nhat.truong.302946/" class="text-white text-decoration-none">Shop Roblox Giá Rẻ</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item d-flex align-items-center mb-4">
+                            <div class="icon-circle me-3" style="background-color: #007bff;">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <p class="mb-0 text-muted">Hotline / Zalo</p>
+                                <a href="tel:0987657953" class="text-white text-decoration-none">0987.657.953</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item d-flex align-items-center mb-4">
+                            <div class="icon-circle me-3" style="background-color: #ea4335;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="mb-0 text-muted">Email hỗ trợ</p>
+                                <p class="mb-0 text-white">votruong12114@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 rounded" style="background: rgba(255, 64, 129, 0.1); border: 1px dashed #ff4081;">
+                            <small class="text-white">
+                                <i class="fas fa-clock me-2" style="color: #ff4081;"></i> 
+                                Thời gian làm việc: 08:00 - 22:00 hàng ngày.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7 ps-md-5 mt-4 mt-md-0">
+                        <h4 class="text-white mb-4">Gửi tin nhắn nhanh</h4>
+                        
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="text-muted small">Họ và tên của bạn</label>
+                                <input type="text" name="name" class="form-control" style="background: #7a7a7a; border: 1px solid #ff00a2; color: white;" placeholder="Nhập tên..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted small">Số điện thoại / Zalo</label>
+                                <input type="text" name="phone" class="form-control" style="background: #7a7a7a; border: 1px solid #ff00a2; color: white;" placeholder="Để chúng tôi gọi lại..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted small">Nội dung cần hỗ trợ</label>
+                                <textarea name="message" class="form-control" rows="4" style="background: #7a7a7a; border: 1px solid #ff00a2; color: white;" placeholder="Ví dụ: Mình cần hỗ trợ nạp thẻ bị lỗi..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-nap-tien w-100 py-2 mt-2">
+                                GỬI YÊU CẦU NGAY
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault(); 
+    
+    const formData = new FormData(this);
+    fetch('/Home/SendContact', {
+        method: 'POST',
+        body: new URLSearchParams(formData)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success) {
+            alert("đã gửi mail thành công!");
+            this.reset(); // Xóa trắng form sau khi gửi
+        } else {
+            alert("Lỗi rồi kiểm tra lại Mail hoặc Pass App nhé!");
+        }
+    })
+    .catch(error => alert("Có lỗi xảy ra: " + error));
+});
+</script>

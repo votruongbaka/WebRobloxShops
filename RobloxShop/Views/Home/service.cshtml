@@ -1,0 +1,110 @@
+@{
+    ViewData["Title"] = "Dịch vụ Roblox - Shop Trường";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11">
+            <h2 class="shop-section-title mb-4 text-center" style="color: #ff4081; text-transform: uppercase; font-weight: 800; text-shadow: 0 0 10px rgba(255, 64, 129, 0.5);">
+                <i class="fas fa-star me-2"></i> Dịch vụ của chúng tôi <i class="fas fa-star ms-2"></i>
+            </h2>
+            <p class="text-muted text-center mb-5">Uy tín - Chất lượng - Giao dịch nhanh chóng</p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card service-card h-100 p-4 text-center" style="background-color: #252525; border: 1px solid #333; border-radius: 15px; transition: 0.3s; position: relative; overflow: hidden;">
+                        <div class="hover-border"></div>
+                        
+                        <div class="icon-circle mb-4 mx-auto" style="background: rgba(255, 64, 129, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ff4081;">
+                            <i class="fas fa-coins fa-3x" style="color: #ff4081;"></i>
+                        </div>
+                        
+                        <h4 class="text-white mb-3">Dịch vụ Robux</h4>
+                        <p class="text-muted small mb-4">Cung cấp Robux chính hãng, giá rẻ, giao dịch an toàn và nhanh chóng. Nhiều gói ưu đãi hấp dẫn.</p>
+                        
+                        <div class="mt-auto">
+                            <h5 class="text-white mb-3">Chỉ từ: <span style="color: #ff4081; font-weight: bold;">10.000đ</span></h5>
+                            <a href="/Home/RobuxService" class="btn btn-nap-tien w-100 py-2">
+                                MUA NGAY <i class="fas fa-shopping-cart ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card service-card h-100 p-4 text-center" style="background-color: #252525; border: 1px solid #333; border-radius: 15px; transition: 0.3s; position: relative; overflow: hidden;">
+                        <div class="hover-border"></div>
+                        
+                        <div class="icon-circle mb-4 mx-auto" style="background: rgba(255, 64, 129, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ff4081;">
+                            <i class="fas fa-fist-raised fa-3x" style="color: #ff4081;"></i>
+                        </div>
+                        
+                        <h4 class="text-white mb-3">Làm nhiệm vụ</h4>
+                        <p class="text-muted small mb-4">Nhận cày thuê, hoàn thành nhiệm vụ khó trong các tựa game phổ biến như Blox Fruit, Pet Simulator X...</p>
+                        
+                        <div class="mt-auto">
+                            <h5 class="text-white mb-3">Giá: <span style="color: #ff4081; font-weight: bold;">Thỏa thuận</span></h5>
+                            <a href="/Home/CayThueService" class="btn btn-nap-tien w-100 py-2">
+                                LIÊN HỆ CÀY <i class="fas fa-headset ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card service-card h-100 p-4 text-center" style="background-color: #252525; border: 1px solid #333; border-radius: 15px; transition: 0.3s; position: relative; overflow: hidden;">
+                        <div class="hover-border"></div>
+                        
+                        <div class="icon-circle mb-4 mx-auto" style="background: rgba(255, 64, 129, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ff4081;">
+                            <i class="fas fa-user-tag fa-3x" style="color: #ff4081;"></i>
+                        </div>
+                        
+                        <h4 class="text-white mb-3">Bán Acc Roblox</h4>
+                        <p class="text-muted small mb-4">Kho tài khoản Roblox đa dạng, từ acc clone đến acc pro, đầy đủ thông tin, bảo hành uy tín.</p>
+                        
+                        <div class="mt-auto">
+                            <h5 class="text-white mb-3">Chỉ từ: <span style="color: #ff4081; font-weight: bold;">50.000đ</span></h5>
+                            <a href="/Home/BanAccService" class="btn btn-nap-tien w-100 py-2">
+                                XEM KHO ACC <i class="fas fa-search ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-muted">Cần hỗ trợ thêm về dịch vụ?</p>
+                <a href="/Home/Contact" class="btn btn-outline-light rounded-pill px-4 hover-pink">
+                    <i class="fas fa-comments me-2"></i> Chát với admin Trường ngay!
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hiệu ứng viền hồng chạy khi Hover */
+    .service-card {
+        position: relative;
+    }
+    .service-card:hover {
+        transform: translateY(-10px); /* Nhấc card lên */
+        box-shadow: 0 0 20px rgba(255, 64, 129, 0.4); /* Hào quang hồng */
+        border-color: #ff4081 !important; /* Đổi màu viền */
+    }
+    
+    /* Hiệu ứng Scale cho Icon */
+    .service-card:hover .icon-circle {
+        transform: scale(1.1);
+        transition: 0.3s;
+    }
+
+    /* Thêm màu hồng khi hover vào nút liên hệ */
+    .hover-pink:hover {
+        color: #ff4081 !important;
+        border-color: #ff4081 !important;
+        background: rgba(255, 64, 129, 0.1) !important;
+    }
+</style>

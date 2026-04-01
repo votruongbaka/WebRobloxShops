@@ -1,0 +1,484 @@
+﻿@using Microsoft.AspNetCore.Http
+@using System.Text.Json @* Thêm dòng này để dùng được JsonSerializer *@
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RobloxShop</title>
+    <link rel="icon" type="image/png" href="~/images/logo.png" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RobloxShop.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+<!-- NÚT CHAT TRÒN -->
+<div class="chat-toggle" id="chatToggle">💬</div>
+
+<!-- HỘP CHAT -->
+<div class="chat-container" id="chatBox">
+    <div class="chat-header">
+        Chat Support
+        <span id="closeChat" style="float:right; cursor:pointer;">✖</span>
+    </div>
+
+    <div class="chat-body" id="chatBody"></div>
+
+    <div class="chat-footer">
+        <input type="text" id="messageInput" placeholder="Nhập tin nhắn...">
+        <button id="sendBtn">Gửi</button>
+    </div>
+</div>
+   <header class="border-bottom shadow-sm bg-white">
+    <nav class="navbar navbar-expand-lg py-3">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/images/logo.png" alt="Logo" style="height: 50px;">
+            </a>
+
+                <div class="d-flex flex-grow-1 mx-4 search-container">
+                    <input class="form-control shadow-none" type="search" placeholder="Tìm kiếm...">
+                    <button class="btn btn-search" type="submit">
+                        <i class="bi bi-search text-white"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-nap-tien fw-bold me-2" data-bs-toggle="modal" data-bs-target="#modalNapTien">NẠP TIỀN</button>
+
+                    <div class="icon-circle"><i class="bi bi-bell"></i></div>
+
+                       <a asp-controller="Cart" asp-action="Index" class="text-decoration-none">
+                            <div class="icon-circle position-relative"> 
+                                <i class="bi bi-cart"></i>
+                                @{
+                                    var httpContext = HttpContextAccessor.HttpContext;
+                                    int totalQty = 0;
+                                    if (httpContext != null) {
+                                        var cartJson = httpContext.Session.GetString("Cart");
+                                        if (!string.IsNullOrEmpty(cartJson)) {
+                                            try {
+                                                var cart = JsonSerializer.Deserialize<List<CartItem>>(cartJson);
+                                                totalQty = cart?.Sum(x => x.Quantity) ?? 0;
+                                            } catch { totalQty = 0; }
+                                        }
+                                    }
+                                }
+                                @if(totalQty > 0) {
+                                    <span class="badge bg-danger">@totalQty</span>
+                                }
+                            </div>
+                        </a>
+
+                    <div class="modal fade" id="authModal">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content auth-custom-bg border-0">
+                                <div class="modal-body p-0" style="perspective: 1000px; min-height: 550px;">
+                                    <div class="auth-flip-card" id="authFlipCard">
+                                        <div class="auth-flip-card-inner">
+
+                                            <div class="auth-front p-4">
+                                                <h4 class="text-center fw-bold mb-4 text-lg-center">ĐĂNG NHẬP</h4>
+                                                <form method="post" action="/Account/Login" onsubmit="return false;">
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">TÊN ĐĂNG NHẬP</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-person"></i></span>
+                                                            <input name="username" class="form-control bg-dark text-black border-secondary shadow-none" placeholder="Nhập tài khoản...">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mb-2">
+                                                        <label class="form-label small fw-bold text-light">MẬT KHẨU</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-lock"></i></span>
+                                                            <input type="password" name="password" class="form-control bg-dark text-black border-secondary shadow-none" placeholder="Nhập mật khẩu...">
+                                                        </div>
+                                                    </div>
+                                                    <div class="text-end mb-3">
+                                                        <a href="#" class="forgot-link text-decoration-none small"> Quên mật khẩu?</a>
+                                                    </div>
+                                                    <button type="button" onclick="submitLogin()" class="register-link btn btn-primary w-100 fw-bold py-2 mb-3" style="background: linear-gradient(45deg, #007bff, #ff4081); border: none;">
+                                                        ĐĂNG NHẬP NGAY
+                                                    </button>
+
+                                                    <div class="text-center">
+                                                        <span class="small text-light">Chưa có tài khoản?</span>
+                                                        <a href="javascript:void(0)" onclick="flipAuth()" class="forgot-link small fw-bold text-info text-decoration-none"> Đăng ký ngay</a>
+                                                    </div>
+
+                                                    <div class="position-relative text-center my-4">
+                                                        <hr class="text-secondary">
+                                                        <span class="position-absolute top-50 start-50 translate-middle px-3 bg-dark text-muted small">OR</span>
+                                                    </div>
+                                                    <div class="d-flex justify-content-center gap-3">
+                                                        <a href="#" class="social-icon fb"><i class="bi bi-facebook"></i></a>
+                                                        <a href="#" class="social-icon gg"><i class="bi bi-google"></i></a>
+                                                    </div>
+                                                </form>
+                                            </div>
+
+                                            <div class="auth-back p-4">
+                                                <h4 class="text-center fw-bold mb-4 text-white">ĐĂNG KÝ</h4>
+
+                                                <div id="registerMsg" class="alert alert-danger small p-2" style="display:none; border-radius: 8px;"></div>
+
+                                                <form id="registerForm" onsubmit="return false;">
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">SỐ ĐIỆN THOẠI (BẮT BUỘC 10 SỐ)</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-phone"></i></span>
+                                                            <input name="phone" id="regPhone" type="text" pattern="\d{10}"
+                                                                   class="form-control bg-dark text-black border-secondary shadow-none auth-input"
+                                                                   placeholder="Nhập 10 số điện thoại..." required>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">GMAIL (PHẢI CÓ @@gmail.com)</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-envelope"></i></span>
+                                                            <input name="email" id="regEmail" type="email" pattern="[a-z0-9._%+-]+@@gmail\.com$"
+                                                                   class="form-control bg-dark text-black border-secondary shadow-none auth-input"
+                                                                   placeholder="example@@gmail.com" required>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">TÊN NGƯỜI DÙNG</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-person"></i></span>
+                                                            <input name="username" id="regUser" class="form-control bg-dark text-black border-secondary shadow-none"
+                                                                   placeholder="Tên đăng nhập không được trùng..." required>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">MẬT KHẨU (TỐI THIỂU 8 KÝ TỰ & MẠNH)</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-shield-lock"></i></span>
+                                                            <input type="password" name="password" id="regPass"
+                                                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@@$!%*?&]).{8,}$"
+                                                                   class="form-control bg-dark text-black border-secondary shadow-none auth-input"
+                                                                   placeholder="8+ ký tự, có hoa, thường, số, ký tự..." required>
+                                                        </div>
+                                                    </div>
+
+                                                    <button type="button" onclick="submitRegister()" class="btn btn-success w-100 fw-bold py-2 mb-3 mt-2"
+                                                            style="background: linear-gradient(45deg, #28a745, #218838); border: none;">
+                                                        TẠO TÀI KHOẢN
+                                                    </button>
+
+                                                    <div class="text-center">
+                                                        <span class="small text-light">Đã có tài khoản?</span>
+                                                        <a href="javascript:void(0)" onclick="flipAuth()" class="forgot-link small fw-bold text-info text-decoration-none"> Đăng nhập</a>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @{
+                        var session = HttpContextAccessor.HttpContext?.Session;
+                        var userName = session?.GetString("User");
+                    }
+
+                    @if (string.IsNullOrEmpty(userName))
+                    {
+                        <div class="icon-circle" data-bs-toggle="modal" data-bs-target="#authModal" title="Đăng nhập" style="cursor: pointer;">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="dropdown">
+                            <div class="icon-circle shadow-sm border border-primary" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                                <i class="bi bi-person-check-fill text-primary"></i>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userMenu" style="z-index: 10000;">
+                                <li class="px-3 py-2 border-bottom">
+                                    <small class="text-muted">Xin chào,</small>
+                                    <div class="fw-bold text-truncate" style="max-width: 150px; color: #ff4081;">@userName</div>
+                                </li>
+                                <li><a class="dropdown-item py-2" href="#"><i class="bi bi-person-circle me-2"></i>Hồ sơ</a></li>
+                                <li><a class="dropdown-item py-2" href="/home/changepassword"><i class="bi bi-person-circle me-2"></i>Đổi mật khẩu</a></li>
+                                <li><a class="dropdown-item py-2 text-danger fw-bold" href="/Account/Logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="nav-links-container">
+        <div class="container d-flex justify-content-center gap-5">
+            <a href="/"><i class="bi bi-house-door"></i> Trang chủ</a>
+            <a href="javascript:void(0)" class="btn-open-napthe" data-bs-toggle="modal" data-bs-target="#modalNapTien">
+                <i class="bi bi-credit-card"></i> Nạp thẻ
+            </a>
+
+            <a href="javascript:void(0)" class="btn-open-atm" data-bs-toggle="modal" data-bs-target="#modalNapTien">
+                <i class="bi bi-bank"></i> Nạp ATM
+            </a>
+            <a href="/Home/BanAccService"><i class="bi bi-person-badge"></i> Mua Acc</a>
+            <a href="/Home/service"><i class="bi bi-gear"></i> Dịch vụ</a>
+            <a href="/home/contact"><i class="bi bi-newspaper"></i> Liên hệ</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+   
+   
+    @await RenderSectionAsync("Scripts", required: false)
+   <!-- bang thanh toan nap tientien--> 
+   <div class="modal fade" id="modalNapTien" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-0 position-relative justify-content-center">
+                <h5 class="modal-title fw-bold text-primary">Nạp tiền</h5>
+                <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-0">
+                <ul class="nav nav-tabs nav-justified border-bottom" id="myTab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active fw-bold py-3" data-bs-toggle="tab" data-bs-target="#the-cao">Nạp thẻ cào</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-bold py-3 text-secondary" data-bs-toggle="tab" data-bs-target="#atm">ATM tự động</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content p-4">
+                    <div class="tab-pane fade show active" id="the-cao">
+                        <label class="form-label fw-bold text-secondary small">Nhà cung cấp</label>
+                        <select class="form-select mb-3 py-2">
+                            <option selected>VIETTEL</option>
+                            <option>VINAPHONE</option>
+                            <option>MOBIFONE</option>
+                        </select>
+
+                        <label class="form-label fw-bold text-secondary small">Chọn mệnh giá</label>
+                        <div class="row g-2 mb-3">
+                            <div class="col-4">
+                                <div class="menh-gia-item text-center active">
+                                    <div class="fw-bold">10,000</div>
+                                    <div class="small text-muted">Nhận 100%</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="menh-gia-item text-center">
+                                    <div class="fw-bold">20,000</div>
+                                    <div class="small text-muted">Nhận 100%</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="menh-gia-item text-center ">
+                                    <div class="fw-bold">30,000</div>
+                                    <div class="small text-muted">Nhận 100%</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="menh-gia-item text-center">
+                                    <div class="fw-bold">50,000</div>
+                                    <div class="small text-muted">Nhận 100%</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="menh-gia-item text-center">
+                                    <div class="fw-bold">100,000</div>
+                                    <div class="small text-muted">Nhận 100%</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="menh-gia-item text-center">
+                                    <div class="fw-bold">200,000</div>
+                                    <div class="small text-muted">Nhận 100%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <input type="text" class="form-control mb-2 py-2" placeholder="Nhập mã số thẻ của bạn">
+                        <input type="text" class="form-control mb-3 py-2" placeholder="Nhập mã số sê-ri trên thẻ">
+
+                        <p class="text-danger small mb-4 italic">*Chú ý: Nạp thẻ sai mệnh giá mất 100% giá trị thẻ.</p>
+
+                        <button class="btn btn-primary w-100 fw-bold py-2 rounded-3">Nạp ngay</button>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="atm">
+    <div class="p-3">
+        <div class="table-responsive rounded-3 border">
+            <table class="table table-borderless mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th colspan="2" class="text-center py-3 fw-bold text-dark">Thông tin nạp tiền</th>
+                    </tr>
+                </thead>
+                <tbody class="align-middle">
+                    <tr class="border-bottom">
+                        <td class="ps-3 text-secondary" style="width: 40%;">Nội dung chuyển khoản</td>
+                        <td class="pe-3 fw-bold text-primary d-flex justify-content-between align-items-center">
+                            <span>NAPTIEN 173867</span> <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('NAPTIEN 173867')"></i>
+                        </td>
+                    </tr>
+                    <tr class="border-bottom">
+                        <td class="ps-3 text-secondary">Tên ngân hàng</td>
+                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
+                            <span>Vietcombank</span>
+                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('Vietcombank')"></i>
+                        </td>
+                    </tr>
+                    <tr class="border-bottom">
+                        <td class="ps-3 text-secondary">Số tài khoản</td>
+                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
+                            <span>1035470865</span>
+                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('1035470865')"></i>
+                        </td>
+                    </tr>
+                    <tr class="border-bottom">
+                        <td class="ps-3 text-secondary">Tên tài khoản</td>
+                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
+                            <span>Vo Nhat Truong</span>
+                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('Vo Nhat Truong')"></i>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ps-3 text-secondary">Chi nhánh</td>
+                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
+                            <span>TP Hồ Chí Minh</span>
+                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('TP Hồ Chí Minh')"></i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center my-4">
+            <div class="spinner-border text-primary spinner-border-sm mb-2" role="status"></div>
+            <p class="small text-muted mb-0">Hệ thống đang chờ giao dịch...</p>
+            </div>
+
+        <div class="alert alert-warning border-0 small" style="background-color: #fff9e6;">
+            <p class="fw-bold text-danger mb-2">LƯU Ý: Vui lòng chuyển ĐÚNG NỘI DUNG BÊN TRÊN để được cộng tiền vào tài khoản.</p>
+            <ul class="ps-3 mb-0 text-dark" style="list-style-type: '- ';">
+                <li>Hệ thống xử lý tự động cộng số dư sau 1-5 phút.</li>
+                <li>Mở ứng dụng ngân hàng quét mã QR để điền nhanh nội dung.</li>
+                <li>Sau 5 phút không thấy cộng tiền, vui lòng liên hệ <b>CSKH</b>.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header>
+            <div class="footer-container">
+
+                <div class="footer-col">
+                    <h3>THÔNG TIN CHUNG</h3>
+                    <ul>
+                        <li><a href="#">Về chúng tôi</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Chính sách bán hàng</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Hướng dẫn nạp tiền</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>SẢN PHẨM</h3>
+                    <ul>
+                        <li><a href="#">Robux chính hãng</a></li>
+                        <li><a href="#">Robux 5 ngày</a></li>
+                        <li><a href="#">Gamepass Blox Fruit</a></li>
+                        <li><a href="#">Cày thuê Blox Fruit</a></li>
+                        <li><a href="#">Acc Roblox giá rẻ</a></li>
+                        <li><a href="#">Vòng quay robux</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+                    <p>📞 Chăm sóc khách: 098765.7953</p>
+
+                    <div<a href="" class="fb-box">
+                Facebook Fanpage
+            </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                © Copyright 2026 - Privacy Policy - Terms of Service
+            </div>
+</header>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+                function submitLogin() {
+            // Lấy giá trị và trim() để tránh khoảng trắng thừa
+            var user = $('input[name="username"]').val().trim();
+            var pass = $('input[name="password"]').val().trim();
+
+            if (user === "" || pass === "") {
+                alert("Vui lòng điền đủ thông tin");
+                return;
+            }
+
+            $.ajax({
+                url: '/Account/Login',
+                type: 'POST',
+                // Gửi dưới dạng Form Data để khớp với [FromForm]
+                data: {
+                    username: user,
+                    password: pass
+                },
+                success: function (response) {
+                    // Dùng replace để tránh việc user bấm "Back" quay lại trạng thái chưa login
+                    window.location.replace(window.location.href);
+                },
+                error: function (xhr) {
+                    alert(xhr.responseText); // Hiện lỗi "Mật khẩu không chính xác" v.v..
+                }
+            });
+        }
+
+        function submitRegister() {
+            var userObj = {
+                username: $('#regUser').val(),
+                phone: $('#regPhone').val(),
+                email: $('#regEmail').val(),
+                password: $('#regPass').val()
+            };
+
+            $.ajax({
+                url: '/Account/Register',
+                type: 'POST',
+                data: userObj,
+                success: function (response) {
+                    alert("Đăng ký thành công! Hãy đăng nhập.");
+                    location.reload();
+                },
+                error: function (xhr) {
+                    $('#registerMsg').html('<i class="bi bi-exclamation-triangle-fill me-2"></i>' + xhr.responseText).show();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
