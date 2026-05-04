@@ -24,13 +24,12 @@ builder.Services.AddSession(options =>
     options.Cookie.Name = ".RobloxShop.Session"; // Đặt tên riêng để tránh xung đột
 });
 
-// 5. Authentication
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
 })
 .AddCookie(options => {
-    options.LoginPath = "/Account/Login"; // Đường dẫn trang login
+    options.LoginPath = "/Account/Login";
     options.LogoutPath = "/Account/Logout";
 })
 .AddGoogle(options => {
@@ -55,7 +54,6 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// --- THỨ TỰ BẮT BUỘC PHẢI NHƯ THẾ NÀY ---
 app.UseSession();        // 1. Session phải có trước
 app.UseAuthentication(); // 2. Rồi mới đến Xác thực
 app.UseAuthorization();  // 3. Cuối cùng là Phân quyền

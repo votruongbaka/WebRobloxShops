@@ -20,15 +20,34 @@
 <!-- HỘP CHAT -->
 <div class="chat-container" id="chatBox">
     <div class="chat-header">
-        Chat Support
+        <i class="bi bi- lightning-charge-fill"></i> THAO TÁC NHANH
         <span id="closeChat" style="float:right; cursor:pointer;">✖</span>
     </div>
 
-    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-body p-3" id="chatBody">
+        <p class="text-muted small mb-3">Chào Trường! Bạn cần hỗ trợ gì?</p>
+        
+        <div class="d-grid gap-2">
+            <a href="/Account/Category/2" class="btn btn-menu">
+                <i class="bi bi-cart-fill"></i> Mua Acc Roblox
+            </a>
+            
+            <a href="/Home/Service" class="btn btn-menu">
+                <i class="bi bi-tools"></i> Dịch vụ Cày thuê
+            </a>
+            
+            <a href="https://www.facebook.com/profile.php?id=61584081235458#" target="_blank" class="btn btn-menu">
+                <i class="bi bi-messenger"></i> Nhắn tin hỗ trợ 
+            </a>
+            
+            <button class="btn btn-menu btn-highlight" data-bs-toggle="modal" data-bs-target="#modalNapTien">
+                <i class="bi bi-wallet2"></i> Nạp tiền vào Shop
+            </button>
+        </div>
+    </div>
 
-    <div class="chat-footer">
-        <input type="text" id="messageInput" placeholder="Nhập tin nhắn...">
-        <button id="sendBtn">Gửi</button>
+    <div class="chat-footer text-center py-2">
+        <small class="text-muted">Hỗ trợ 24/7</small>
     </div>
 </div>
    <header class="border-bottom shadow-sm bg-white">
@@ -237,7 +256,17 @@
         </main>
     </div>
 
-   
+   @using Microsoft.AspNetCore.Http
+@{
+    var userSession = Context.Session.GetString("User");
+}
+
+@if (userSession != null)
+{
+    <div class="user-info text-white">
+        <span>Chào, <strong>@userSession</strong></span> | 
+        <span class="text-warning">Số dư: 0đ</span> </div>
+}
    
     @await RenderSectionAsync("Scripts", required: false)
    <!-- bang thanh toan nap tientien--> 

@@ -1,0 +1,81 @@
+<div class="container mt-4 text-white">
+    <h3 class="fw-bold mb-4">Cày Thuê @ViewBag.GameName</h3>
+
+    <form action="/Service/ProcessOrder" method="post">
+        <input type="hidden" name="GameType" value="@ViewBag.GameType" />
+        
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card bg-dark-custom p-4 mb-3 border-0 shadow">
+                    <h5 class="mb-3">Thông tin người dùng</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="small text-muted">Tài Khoản</label>
+                            <input type="text" name="Account" class="form-control input-custom" placeholder="Tài Khoản" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small text-muted">Mật Khẩu</label>
+                            <input type="password" name="Password" class="form-control input-custom" placeholder="Mật Khẩu" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="small text-muted">10 mã Backup Code (Bật xác minh 2 bước)</label>
+                            <textarea name="BackupCode" class="form-control input-custom" rows="2" placeholder="Nhập 10 mã backup..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-dark-custom p-4 border-0 shadow">
+                    <h5 class="text-danger fw-bold mb-3">Chi tiết dịch vụ</h5>
+                    <ul class="small text-muted" style="line-height: 2;">
+                        <li>- Tất xác minh 2 bước bằng cách thay mail ngẫu nhiên (không verify)</li>
+                        <li>- Không vào acc quá 3 lần khi admin đang cày</li>
+                        <li>- Thời gian hoàn tất từ 1-5 ngày</li>
+                        <li class="text-danger fw-bold">- Vi phạm điều trên shop sẽ dừng dịch vụ và không hoàn tiền</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-dark-custom p-3 border-0 shadow mb-3" style="max-height: 400px; overflow-y: auto;">
+                    <h5 class="mb-3">Gói</h5>
+                    @foreach (var task in ViewBag.Tasks)
+                    {
+                        <div class="form-check border-bottom border-secondary py-2">
+                            <input class="form-check-input task-checkbox" type="radio" name="SelectedTask" 
+                                   value="@task.TaskName" data-price="@task.Price" id="task-@task.Id" required>
+                            <label class="form-check-label d-flex justify-content-between" for="task-@task.Id">
+                                <span>@task.TaskName</span>
+                            </label>
+                        </div>
+                    }
+                </div>
+
+                <div class="card bg-dark-custom p-3 border-0 shadow">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Báo giá:</span>
+                        <h4 class="text-pink fw-bold" id="displayPrice">0 VNĐ</h4>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Thanh Toán</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .bg-dark-custom { background-color: #ffffff10; border-radius: 15px; }
+    .input-custom { background: #252525; border: 1px solid #444; color: white; }
+    .text-pink { color: #ff4081; }
+    .form-check-input:checked { background-color: #ff4081; border-color: #ff4081; }
+</style>
+
+<script>
+    document.querySelectorAll('.task-checkbox').forEach(item => {
+        item.addEventListener('change', () => {
+            let price = parseInt(item.getAttribute('data-price')).toLocaleString('vi-VN');
+            document.getElementById('displayPrice').innerText = price + " VNĐ";
+        });
+    });
+</script>

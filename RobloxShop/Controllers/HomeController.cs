@@ -17,6 +17,14 @@ public IActionResult RobuxService()
 {
     return View();
 }
+public IActionResult Category()
+{
+    return View();
+}
+public IActionResult Details()
+{
+    return View();
+}
 
 // Trang Cày thuê / Nhiệm vụ
 public IActionResult CayThueService()
@@ -88,20 +96,9 @@ public IActionResult SendContact(string name, string phone, string message)
         }
         public IActionResult listaccR()
         {
-            string connectionString = "Server=127.0.0.1,1433;Database=WebDATA;Trusted_Connection=True;TrustServerCertificate=True";
-
-    using (var connection = new SqlConnection(connectionString))
-    {
-        // 2. Viết câu lệnh SQL để lấy dữ liệu
-        string sql = "SELECT * FROM Accounts WHERE IsSold = 0";
-        
-        // 3. Dùng Dapper để map dữ liệu vào Model (Đảm bảo bạn đã có class AccountModel)
-        var accounts = connection.Query<account>(sql).ToList();
-        
-        // 4. Trả về View kèm danh sách tài khoản
-        return View(accounts);
-    }
+            return View();
         }
+        
         public IActionResult Account()
         {
             return View();

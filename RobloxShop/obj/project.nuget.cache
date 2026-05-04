@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "3MECgj9OIfo=",
+  "dgSpecHash": "4I33d1yDaJE=",
   "success": true,
-  "projectFilePath": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj",
+  "projectFilePath": "/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/RobloxShop.csproj",
   "expectedPackageFiles": [
     "/Users/mac/.nuget/packages/bouncycastle.cryptography/2.6.2/bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "/Users/mac/.nuget/packages/dapper/2.1.72/dapper.2.1.72.nupkg.sha512",

@@ -4574,11 +4574,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj",
+      "projectUniqueName": "/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/RobloxShop.csproj",
       "projectName": "RobloxShop",
-      "projectPath": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj",
+      "projectPath": "/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/RobloxShop.csproj",
       "packagesPath": "/Users/mac/.nuget/packages/",
-      "outputPath": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/obj/",
+      "outputPath": "/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/mac/.nuget/NuGet/NuGet.Config"

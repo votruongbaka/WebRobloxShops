@@ -3,13 +3,19 @@ using RobloxShop.Models;
 
 namespace RobloxShop.Data
 {
-    // Phải là public và kế thừa từ DbContext
     public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
 
+        // Toàn bộ các bảng phải nằm trong này
         public DbSet<User> Users { get; set; }
+        public DbSet<account> Accounts { get; set; }
+        public DbSet<Category> Categories { get; set; }
+
+        // Dán 2 dòng mới vào đây nè Trường
+        public DbSet<CayThueServices> CayThueServices { get; set; }
+        public DbSet<CayThueOrders> CayThueOrders { get; set; }
     }
 }

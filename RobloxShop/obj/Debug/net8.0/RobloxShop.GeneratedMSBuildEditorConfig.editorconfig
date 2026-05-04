@@ -11,93 +11,105 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = RobloxShop
 build_property.RootNamespace = RobloxShop
-build_property.ProjectDir = /Users/mac/Downloads/RobloxShop 4/RobloxShop/
+build_property.ProjectDir = /Users/mac/Downloads/web/WebRobloxShops/RobloxShop/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /Users/mac/Downloads/RobloxShop 4/RobloxShop
+build_property.MSBuildProjectDirectory = /Users/mac/Downloads/web/WebRobloxShops/RobloxShop
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Account/Login.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Account/Category.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9DYXRlZ29yeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Account/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9Mb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Account/Register.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9SZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Admin/Users.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Admin/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vVXNlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Cart/Index.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Cart/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2FydC9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/account.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/account.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9hY2NvdW50LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/BanAccService.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/BanAccService.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9CYW5BY2NTZXJ2aWNlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/CayThueService.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/CayThueService.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9DYXlUaHVlU2VydmljZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/changepassword.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/changepassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9jaGFuZ2VwYXNzd29yZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/contact.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/contact.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9jb250YWN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/Index.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/listaccR.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/listaccR.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9saXN0YWNjUi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/Privacy.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/Robux.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/Robux.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Sb2J1eC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/RobuxService.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/RobuxService.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Sb2J1eFNlcnZpY2UuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Home/service.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Home/service.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9zZXJ2aWNlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Shared/Error.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Service/index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2VydmljZS9pbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Shared/_ValidationScriptsPartial.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/_ViewImports.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/_ViewStart.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/mac/Downloads/RobloxShop 4/RobloxShop/Views/Shared/_Layout.cshtml]
+[/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-ntf1pggy84
