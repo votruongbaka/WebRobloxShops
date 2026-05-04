@@ -9,10 +9,13 @@ html {
   font-size: 14px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1400px) {
   html {
-    font-size: 16px;
+    font-size: 20px;
   }
+  .container {
+        max-width: 1350px;
+    }
 }
 /* Thanh Menu phía trên */
 .navbar {
@@ -797,4 +800,14 @@ body {
     .btn-menu:hover .bi-messenger {
         filter: drop-shadow(0 0 5px rgba(0, 178, 255, 0.5));
     }
+    .bg-pink {
+    background-color: #ff4081 !important;
+    height: 2px;
+    border: none;
+    width: 100px;
+    }
 
+    h2 i {
+        color: #ff4081;
+        margin-right: 10px;
+    }

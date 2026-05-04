@@ -1,0 +1,149 @@
+@{
+    ViewData["Title"] = "Vòng Quay Robux May Mắn";
+}
+
+<div class="container mt-5 text-center text-white">
+    <h2 class="fw-bold text-uppercase" style="color: #ff4081;">💎 Vòng Quay Robux May Mắn 💎</h2>
+    <p>Chỉ với <b>20.000đ</b> một lượt quay - Cơ hội nhận tới 10.000 Robux!</p>
+
+    <div class="wheel-container mt-5">
+        <!-- Mũi tên chỉ hướng -->
+        <div class="wheel-pointer">▼</div>
+        <!-- Vòng quay -->
+        <canvas id="wheelCanvas" width="400" height="400"></canvas>
+        <br />
+        <button id="spinBtn" class="btn btn-lg btn-pink mt-4 px-5 fw-bold shadow-lg">QUAY NGAY</button>
+    </div>
+
+    <div id="resultMessage" class="mt-4 h4 text-warning"></div>
+</div>
+
+<style>
+    .wheel-container {
+        position: relative;
+        display: inline-block;
+    }
+    .wheel-pointer {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 30px;
+        color: #ff4081;
+        z-index: 10;
+        text-shadow: 0 0 10px rgba(255, 64, 129, 0.8);
+    }
+    #wheelCanvas {
+        border: 10px solid #333;
+        border-radius: 50%;
+        box-shadow: 0 0 30px rgba(255, 64, 129, 0.3);
+        background-color: #1a1a1a;
+    }
+    .btn-pink {
+        background: linear-gradient(90deg, #ff4081, #d81b60);
+        color: white;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+    .btn-pink:hover {
+        transform: scale(1.1);
+        color: white;
+    }
+</style>
+
+@section Scripts {
+<script>
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = document.getElementById('spinBtn');
+    const resultMsg = document.getElementById('resultMessage');
+
+    // Danh sách phần thưởng
+    const prizes = [
+        { name: "10 Robux", color: "#333" },
+        { name: "50 Robux", color: "#ff4081" },
+        { name: "100 Robux", color: "#444" },
+        { name: "500 Robux", color: "#d81b60" },
+        { name: "1000 Robux", color: "#222" },
+        { name: "9999 Robux", color: "#ffc107" }, // Ô đặc biệt
+        { name: "Chúc bạn may mắn", color: "#555" },
+        { name: "20 Robux", color: "#880e4f" }
+    ];
+
+    const numPrizes = prizes.length;
+    const arcSize = (2 * Math.PI) / numPrizes;
+    let startAngle = 0;
+    let isSpinning = false;
+
+    // Vẽ vòng quay
+    function drawWheel() {
+        prizes.forEach((prize, i) => {
+            const angle = startAngle + i * arcSize;
+            ctx.fillStyle = prize.color;
+            ctx.beginPath();
+            ctx.moveTo(200, 200);
+            ctx.arc(200, 200, 190, angle, angle + arcSize);
+            ctx.lineTo(200, 200);
+            ctx.fill();
+            ctx.strokeStyle = "#fff";
+            ctx.stroke();
+
+            // Vẽ chữ
+            ctx.save();
+            ctx.translate(200, 200);
+            ctx.rotate(angle + arcSize / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#fff";
+            ctx.font = "bold 16px Arial";
+            ctx.fillText(prize.name, 170, 10);
+            ctx.restore();
+        });
+    }
+
+    drawWheel();
+
+    spinBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        
+        isSpinning = true;
+        resultMsg.innerText = "Đang quay...";
+        
+        const spinDuration = 4000; // Quay trong 4 giây
+        const totalRotation = Math.PI * 10 + Math.random() * Math.PI * 2; // Quay ít nhất 5 vòng
+        const startTime = performance.now();
+
+        function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / spinDuration, 1);
+            
+            // Hiệu ứng giảm tốc độ (ease-out)
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            const currentRotation = totalRotation * easeOut;
+            
+            startAngle = currentRotation;
+            drawWheel();
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                isSpinning = false;
+                // Tính toán kết quả (dựa vào mũi tên ở trên)
+                // 1. Tính tổng góc đã quay (quy đổi về vòng tròn 2 * PI)
+const actualDegrees = (startAngle % (2 * Math.PI));
+
+// 2. Tính góc của mũi tên (Mũi tên ở 12 giờ là 1.5 * PI hoặc -0.5 * PI)
+// Chúng ta cần lấy (Góc mũi tên - Góc hiện tại của vòng quay)
+let prizeIndex = Math.floor((numPrizes - (actualDegrees / arcSize) + (numPrizes * 0.75)) % numPrizes);
+
+// Giải thích: 0.75 tương ứng với 270 độ (vị trí 12 giờ so với vị trí 3 giờ)
+const winner = prizes[prizeIndex].name;
+                
+                resultMsg.innerHTML = `🎉 Chúc mừng! Bạn nhận được: <b class="text-white">${winner}</b>`;
+                
+                // Ở đây sau này Trường sẽ viết thêm lệnh AJAX để trừ tiền trong Database nhé!
+            }
+        }
+        requestAnimationFrame(animate);
+    });
+</script>
+}
