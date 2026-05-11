@@ -9,6 +9,8 @@ namespace RobloxShop.Controllers
     public class AccountController : Controller
     {
         private readonly AppDbContext _context;
+
+        // Constructor để inject AppDbContext
         
         public AccountController(AppDbContext context)
         {
@@ -42,6 +44,8 @@ public IActionResult Buy(int accountId)
     }
 
     // 4. THỰC HIỆN GIAO DỊCH (Sử dụng Transaction để đảm bảo an toàn)
+
+    // Lưu ý: Đảm bảo rằng AppDbContext của bạn đã được cấu hình để hỗ trợ Transaction (thường thì EF Core đã hỗ trợ sẵn)
     using (var transaction = _context.Database.BeginTransaction())
     {
         try

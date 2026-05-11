@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RobloxShop")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d3648da5c85c3180ff9c372394346e3a01dde01")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+45c8e495f756d7978f82e700c938034283d37e8b")]
 [assembly: System.Reflection.AssemblyProductAttribute("RobloxShop")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RobloxShop")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

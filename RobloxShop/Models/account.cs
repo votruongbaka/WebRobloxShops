@@ -17,7 +17,7 @@ namespace RobloxShop.Models
         [Column(TypeName = "decimal(18,2)")] // Khớp với kiểu dữ liệu trong SQL
         public decimal Price { get; set; }
 
-        public string Description { get; set; }
+        public string Description { get; set; }//abc
 
         public string ImageUrl { get; set; }
 
