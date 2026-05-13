@@ -1,0 +1,37 @@
+﻿@model List<RobloxShop.Models.Product>
+
+<h2 style="margin-top: 30px;">QUẢN LÝ SẢN PHẨM</h2>
+
+<a href="/Admin/AddProduct" class="btn btn-success mb-3" style="background: linear-gradient(45deg, #007bff);">+ Thêm sản phẩm</a>
+
+<table class="table table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Ảnh</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.Price</td>
+            <td><img src="@p.ImageUrl" width="60" /></td>
+            <td>
+                <button onclick="deleteProduct(@p.Id)" class="btn btn-danger btn-sm" style="background: linear-gradient(45deg, #ff4081);">Xóa</button>
+            </td>
+        </tr>
+    }
+</table>
+
+<script>
+    function deleteProduct(id) {
+        if(confirm("Xóa sản phẩm này?")) {
+            $.post('/Admin/DeleteProduct', { id: id })
+            .done(() => location.reload());
+        }
+    }
+</script>

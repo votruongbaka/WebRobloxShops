@@ -1,0 +1,30 @@
+﻿@model List<RobloxShop.Models.Order>
+
+<table class="table table-dark" style="margin-top: 30px">
+    <thead>
+        <tr>
+            <th>Ngày</th>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Tài khoản</th>
+            <th>Mật khẩu</th>
+            <th>Xóa</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.BuyDate</td>
+                <td>@o.Product.Name</td>
+                <td>@o.Product.Price</td>
+                <td>@o.Product.GameAccount</td>
+                <td>@o.Product.GamePassword</td>
+                <td>
+                    <a href="/User/DeleteOrder/@o.Id" class="btn btn-danger btn-sm">X</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

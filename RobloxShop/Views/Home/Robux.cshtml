@@ -19,6 +19,7 @@
 
     <div class="row g-3">
     <div class="col-6 col-md-4 col-lg-2-4" 
+    onclick="selectRobux(this)"
          data-bs-toggle="modal" 
          data-bs-target="#modalNapRobux"
          data-goi="40 Robux" 
@@ -39,6 +40,7 @@
         </div>
     </div>
     <div class="col-6 col-md-4 col-lg-2-4" 
+    onclick="selectRobux(this)"
             data-bs-toggle="modal" 
             data-bs-target="#modalNapRobux"
             data-goi="55 Robux" 
@@ -59,6 +61,7 @@
     </div>
 </div>
     <div class="col-6 col-md-4 col-lg-2-4" 
+    onclick="selectRobux(this)"
             data-bs-toggle="modal" 
             data-bs-target="#modalNapRobux"
             data-goi="80 Robux" 
@@ -79,6 +82,7 @@
     </div>
 </div>
     <div class="col-6 col-md-4 col-lg-2-4" 
+    onclick="selectRobux(this)"
             data-bs-toggle="modal" 
             data-bs-target="#modalNapRobux"
             data-goi="145 Robux" 
@@ -128,6 +132,17 @@
                     <span class="text-secondary">Tổng thanh toán</span>
                     <span class="fw-bold text-primary" id="selectedGia">23.000 VNĐ</span>
                 </div>
+                <div class="d-flex gap-2 mt-3">
+
+                    <button class="btn btn-cart w-50" style="background: linear-gradient(45deg, #ff4081); border: none;" onclick="addToCart()">
+                        🛒 Giỏ hàng
+                    </button>
+
+                    <button class="btn btn-buy w-50" style="background: linear-gradient(45deg,#007bff, #ff4081); border: none;" onclick="buyNow()">
+                        ⚡ Mua ngay
+                    </button>
+
+                </div>
 
                 <p class="fw-bold mb-2" style="color: rgb(0, 0, 0);">Thông tin người dùng</p>
                 <div class="border p-3 rounded-3 mb-4">
@@ -173,4 +188,92 @@
             width: 20%;
         }
     }
+
+/* MODAL */
+    .modal-dark {
+        background: #1e293b;
+        color: white;
+        border-radius: 20px;
+    }
+
+    /* BOX */
+    .box-info {
+        background: #334155;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    /* BUTTON */
+    .btn-cart {
+        border: 1px solid #3b82f6;
+        color: white;
+    }
+
+        .btn-cart:hover {
+            background: #3b82f6;
+            color: aqua;
+        }
+
+    .btn-buy {
+        color: white;
+    }
+
+        .btn-buy:hover {
+            color: aqua;
+            opacity: 0.9;
+        }
+
+    @@media (min-width: 992px) {
+        .col-lg-2-4 {
+            width: 20%;
+        }
+    }
 </style>
+
+<script>
+    let selectedProduct = {};
+
+    function selectRobux(el) {
+        const goi = el.getAttribute("data-goi");
+        const gia = parseInt(el.getAttribute("data-gia"));
+        const img = el.getAttribute("data-img");
+
+        selectedProduct = {
+            id: goi.replace(/\s/g, ""),
+            name: goi,
+            price: gia,
+            image: img
+        };
+
+        document.getElementById("selectedGoi").innerText = goi;
+        document.getElementById("selectedGia").innerText = gia.toLocaleString() + " VNĐ";
+    }
+
+    function addToCart() {
+        const isLogin = '@(Context.Session.GetString("User") ?? "")';
+
+        if (!isLogin) {
+            alert("Vui lòng đăng nhập!");
+            return;
+        }
+
+        if (!selectedProduct.name) {
+            alert("Chưa chọn gói!");
+            return;
+        }
+
+        const url = `/Cart/AddToCart?id=${selectedProduct.id}
+            &name=${encodeURIComponent(selectedProduct.name)}
+            &price=${selectedProduct.price}
+            &image=${encodeURIComponent(selectedProduct.image)}`;
+
+        window.location.href = url;
+    }
+
+    function buyNow() {
+        addToCart(); // tạm dùng chung logic
+    }
+</script>

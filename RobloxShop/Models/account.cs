@@ -10,11 +10,15 @@ namespace RobloxShop.Models
 
         [Required]
         public string Username { get; set; }
+<<<<<<< HEAD
 
         [Required]
         public string Password { get; set; }
 
         [Column(TypeName = "decimal(18,2)")] // Khớp với kiểu dữ liệu trong SQL
+=======
+        public string PasswordHash { get; set; }
+>>>>>>> origin/nguyen
         public decimal Price { get; set; }
 
         public string Description { get; set; }//abc

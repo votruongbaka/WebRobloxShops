@@ -1,8 +1,11 @@
-﻿using RobloxShop.Data;
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using RobloxShop.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// --- GIỮ NGUYÊN CÁC DỊCH VỤ CỦA BẠN ---
 
 // 1. MVC & HttpContext
 builder.Services.AddControllersWithViews();
@@ -12,36 +15,46 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// 3. Cung cấp bộ nhớ đệm cho Session (THÊM DÒNG NÀY)
+// 3. Session (Dùng thông số 30 phút và tên Cookie của bạn)
 builder.Services.AddDistributedMemoryCache();
-
-// 4. Cấu hình Session
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.IdleTimeout = TimeSpan.FromMinutes(30); // Giữ nguyên 30p theo code cũ
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
-    options.Cookie.Name = ".RobloxShop.Session"; // Đặt tên riêng để tránh xung đột
+    options.Cookie.Name = ".RobloxShop.Session";
 });
 
+<<<<<<< HEAD
+=======
+// 4. Authentication (Google & Facebook)
+>>>>>>> origin/nguyen
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
 })
+<<<<<<< HEAD
 .AddCookie(options => {
     options.LoginPath = "/Account/Login";
     options.LogoutPath = "/Account/Logout";
+=======
+.AddCookie()
+.AddGoogle(options =>
+{
+    options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+>>>>>>> origin/nguyen
 })
-.AddGoogle(options => {
-    options.ClientId = "GOOGLE_CLIENT_ID";
-    options.ClientSecret = "GOOGLE_CLIENT_SECRET";
-})
-.AddFacebook(options => {
-    options.AppId = "FACEBOOK_APP_ID";
-    options.AppSecret = "FACEBOOK_APP_SECRET";
+.AddFacebook(options =>
+{
+    options.AppId = builder.Configuration["Authentication:Facebook:AppId"];
+    options.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
 });
 
 var app = builder.Build();
+
+// --- CẤU HÌNH MIDDLEWARE (Sắp xếp lại thứ tự để không lỗi) ---
 
 if (!app.Environment.IsDevelopment())
 {
@@ -51,12 +64,18 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
 
+<<<<<<< HEAD
 app.UseSession();        // 1. Session phải có trước
 app.UseAuthentication(); // 2. Rồi mới đến Xác thực
 app.UseAuthorization();  // 3. Cuối cùng là Phân quyền
+=======
+// Thứ tự này là bắt buộc để Session và Auth hoạt động cùng nhau
+app.UseSession();
+app.UseAuthentication();
+app.UseAuthorization();
+>>>>>>> origin/nguyen
 
 app.MapControllerRoute(
     name: "default",

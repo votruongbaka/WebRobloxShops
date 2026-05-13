@@ -1,23 +1,43 @@
 @model List<CartItem>
-
 @{
     ViewData["Title"] = "Giỏ hàng";
 }
-
 <div class="container mt-5 text-white">
+
     <h2>Giỏ hàng của bạn</h2>
+
+    <!-- THÔNG BÁO -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
 
     @if (Model != null && Model.Count > 0)
     {
-        <table class="table table-dark">
+        var total = Model.Sum(x => x.Price * x.Quantity);
+
+        <table class="table table-dark align-middle">
             <thead>
                 <tr>
                     <th>Tên gói</th>
                     <th>Giá</th>
                     <th>Số lượng</th>
+                    <th>Tạm tính</th>
+                    <th>Chọn</th>
                     <th>Hành động</th>
+               
                 </tr>
             </thead>
+
             <tbody>
                 @foreach (var item in Model)
                 {
@@ -25,17 +45,135 @@
                         <td>@item.ProductName</td>
                         <td>@item.Price.ToString("N0") VNĐ</td>
                         <td>@item.Quantity</td>
+                        <td>@( (item.Price * item.Quantity).ToString("N0") ) VNĐ</td>
                         <td>
-                            <a asp-controller="Cart" asp-action="Remove" asp-route-id="@item.ProductId" class="btn btn-danger btn-sm">Xóa</a>
+                            <input type="checkbox" class="chkItem" 
+                                   data-price="@item.Price"
+                                   data-qty="@item.Quantity" />
+                        </td>
+                        <td>
+                            <a asp-controller="Cart"
+                                   asp-action="Remove"
+                                   asp-route-id="@item.ProductId"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Xóa sản phẩm này?')">
+                                Xóa
+                            </a>
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
+
+        <!-- TỔNG TIỀN -->
+        <div class="text-end mt-3">
+            <h4 class="text-warning">
+                Tổng: <span id="totalPrice">0</span> VNĐ
+            </h4>
+
+            <button id="btnCheckout" class="btn btn-success mt-2" style="background: linear-gradient(45deg,#ff4081); border: none;" disabled>
+                Thanh toán
+            </button>
+        </div>
     }
     else
     {
         <div class="alert alert-warning">Giỏ hàng của bạn đang trống.</div>
-        <a href="/" class="btn btn-primary">Tiếp tục mua sắm</a>
+        <a href="/" class="btn btn-primary" style="background: linear-gradient(45deg, #ff4081); border: none;"> Tiếp tục mua sắm</a>
     }
+
 </div>
+
+<style>
+    .chkItem, #checkAll {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        /* ép màu */
+        accent-color:  #ff4081 !important;
+        /* fallback nếu accent-color không ăn */
+        background-color: white !important;
+        border: 2px solid #00ffcc !important;
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const checkboxes = document.querySelectorAll(".chkItem");
+        const totalEl = document.getElementById("totalPrice");
+        const checkAll = document.getElementById("checkAll");
+
+            function updateTotal() {
+        let total = 0;
+        let hasChecked = false;
+
+        checkboxes.forEach(cb => {
+            if (cb.checked) {
+                const price = parseInt(cb.dataset.price);
+                const qty = parseInt(cb.dataset.qty);
+                total += price * qty;
+                hasChecked = true;
+            }
+        });
+
+        totalEl.innerText = total.toLocaleString();
+
+        // 👉 bật/tắt nút
+        btnCheckout.disabled = !hasChecked;
+    }
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener("change", updateTotal);
+        });
+
+        if (checkAll) {
+            checkAll.addEventListener("change", function () {
+                checkboxes.forEach(cb => cb.checked = this.checked);
+                updateTotal();
+            });
+        }
+
+    });
+</script>
+<script>
+        const btnCheckout = document.getElementById("btnCheckout");
+
+    function getSelectedItems() {
+        let selected = [];
+
+        document.querySelectorAll(".chkItem").forEach(cb => {
+            if (cb.checked) {
+                const row = cb.closest("tr");
+
+                selected.push({
+                    name: row.children[0].innerText,
+                    price: parseInt(cb.dataset.price),
+                    qty: parseInt(cb.dataset.qty)
+                });
+            }
+        });
+
+        return selected;
+    }
+
+    if (btnCheckout) {
+        btnCheckout.addEventListener("click", function () {
+
+            const items = getSelectedItems();
+
+            if (items.length === 0) {
+                alert("Vui lòng chọn sản phẩm để thanh toán!");
+                return;
+            }
+
+            console.log("Danh sách thanh toán:", items);
+
+            // 👉 OPTION 1: chuyển sang trang thanh toán
+            window.location.href = "/Checkout";
+
+            // 👉 OPTION 2 (test nhanh):
+            // alert("Thanh toán thành công (demo)");
+        });
+    }
+</script>
+

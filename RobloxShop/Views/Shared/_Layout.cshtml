@@ -1,4 +1,5 @@
-﻿@using Microsoft.AspNetCore.Http
+﻿@Html.AntiForgeryToken()
+@using Microsoft.AspNetCore.Http
 @using System.Text.Json @* Thêm dòng này để dùng được JsonSerializer *@
 @inject IHttpContextAccessor HttpContextAccessor
 <!DOCTYPE html>
@@ -58,8 +59,12 @@
             </a>
 
                 <div class="d-flex flex-grow-1 mx-4 search-container">
-                    <input class="form-control shadow-none" type="search" placeholder="Tìm kiếm...">
-                    <button class="btn btn-search" type="submit">
+                    <input id="searchInput"
+                           class="form-control shadow-none"
+                           type="search"
+                           placeholder="Tìm kiếm sản phẩm...">
+
+                    <button class="btn btn-search" type="button" onclick="searchProduct()">
                         <i class="bi bi-search text-white"></i>
                     </button>
                 </div>
@@ -69,27 +74,32 @@
 
                     <div class="icon-circle"><i class="bi bi-bell"></i></div>
 
-                       <a asp-controller="Cart" asp-action="Index" class="text-decoration-none">
-                            <div class="icon-circle position-relative"> 
-                                <i class="bi bi-cart"></i>
-                                @{
-                                    var httpContext = HttpContextAccessor.HttpContext;
-                                    int totalQty = 0;
-                                    if (httpContext != null) {
-                                        var cartJson = httpContext.Session.GetString("Cart");
-                                        if (!string.IsNullOrEmpty(cartJson)) {
-                                            try {
-                                                var cart = JsonSerializer.Deserialize<List<CartItem>>(cartJson);
-                                                totalQty = cart?.Sum(x => x.Quantity) ?? 0;
-                                            } catch { totalQty = 0; }
-                                        }
-                                    }
+                    @inject RobloxShop.Data.AppDbContext _context
+
+                    <a asp-controller="Cart" asp-action="Index" class="text-decoration-none">
+                        <div class="icon-circle position-relative">
+                            <i class="bi bi-cart"></i>
+
+                            @{
+                                var user = Context.Session.GetString("User");
+                                int totalQty = 0;
+
+                                if (!string.IsNullOrEmpty(user))
+                                {
+                                    totalQty = _context.Cart
+                                        .Where(x => x.UserEmail == user)
+                                        .Sum(x => (int?)x.Quantity) ?? 0;
                                 }
-                                @if(totalQty > 0) {
-                                    <span class="badge bg-danger">@totalQty</span>
-                                }
-                            </div>
-                        </a>
+                            }
+
+                            @if (totalQty > 0)
+                            {
+                                <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill" style="font-size: 10px;">
+                                    @totalQty
+                                </span>
+                            }
+                        </div>
+                    </a>
 
                     <div class="modal fade" id="authModal">
                         <div class="modal-dialog modal-dialog-centered">
@@ -111,13 +121,25 @@
                                                     <div class="mb-2">
                                                         <label class="form-label small fw-bold text-light">MẬT KHẨU</label>
                                                         <div class="input-group">
-                                                            <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-lock"></i></span>
-                                                            <input type="password" name="password" class="form-control bg-dark text-black border-secondary shadow-none" placeholder="Nhập mật khẩu...">
+                                                            <span class="input-group-text bg-dark border-secondary text-black">
+                                                                <i class="bi bi-lock"></i>
+                                                            </span>
+
+                                                            <input type="password" id="loginPassword"
+                                                                   name="password"
+                                                                   class="form-control bg-dark text-black border-secondary shadow-none"
+                                                                   placeholder="Nhập mật khẩu...">
+
+                                                            <!-- 👁 ICON -->
+                                                            <span class="input-group-text bg-dark border-secondary toggle-password" style="cursor:pointer;">
+                                                                <i id="eyeIcon" class="bi bi-eye-slash"></i>
+                                                            </span>
                                                         </div>
                                                     </div>
-                                                    <div class="text-end mb-3">
-                                                        <a href="#" class="forgot-link text-decoration-none small"> Quên mật khẩu?</a>
-                                                    </div>
+                                                        <div class="text-end mb-3">
+                                                            <a href="javascript:void(0)" onclick="showForgotPage()" class="forgot-link text-decoration-none small"> Quên mật khẩu?</a>
+                                                        </div>
+                                                   
                                                     <button type="button" onclick="submitLogin()" class="register-link btn btn-primary w-100 fw-bold py-2 mb-3" style="background: linear-gradient(45deg, #007bff, #ff4081); border: none;">
                                                         ĐĂNG NHẬP NGAY
                                                     </button>
@@ -132,11 +154,13 @@
                                                         <span class="position-absolute top-50 start-50 translate-middle px-3 bg-dark text-muted small">OR</span>
                                                     </div>
                                                     <div class="d-flex justify-content-center gap-3">
-                                                        <a href="#" class="social-icon fb"><i class="bi bi-facebook"></i></a>
-                                                        <a href="#" class="social-icon gg"><i class="bi bi-google"></i></a>
+                                                        <a asp-controller="Account" asp-action="LoginWithFacebook" class="social-icon fb"><i class="bi bi-facebook"></i></a>
+                                                        <a asp-controller="Account" asp-action="LoginWithGoogle" class="social-icon gg"><i class="bi bi-google"></i></a>
                                                     </div>
                                                 </form>
                                             </div>
+
+
 
                                             <div class="auth-back p-4">
                                                 <h4 class="text-center fw-bold mb-4 text-white">ĐĂNG KÝ</h4>
@@ -181,27 +205,107 @@
                                                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@@$!%*?&]).{8,}$"
                                                                    class="form-control bg-dark text-black border-secondary shadow-none auth-input"
                                                                    placeholder="8+ ký tự, có hoa, thường, số, ký tự..." required>
+                                                            <span class="input-group-text bg-dark border-secondary toggle-password" style="cursor:pointer;">
+                                                                <i class=" bi bi-eye-slash"></i>
+                                                            </span>
                                                         </div>
                                                     </div>
-
-                                                    <button type="button" onclick="submitRegister()" class="btn btn-success w-100 fw-bold py-2 mb-3 mt-2"
-                                                            style="background: linear-gradient(45deg, #28a745, #218838); border: none;">
-                                                        TẠO TÀI KHOẢN
-                                                    </button>
+                                                        <button type="button" onclick="submitRegister()" class="btn btn-success w-100 fw-bold py-2 mb-3 mt-2"
+                                                                style="background: linear-gradient(45deg, #007bff, #ff4081); border: none;">
+                                                            TẠO TÀI KHOẢN
+                                                        </button>
+                                                    </form>
 
                                                     <div class="text-center">
                                                         <span class="small text-light">Đã có tài khoản?</span>
                                                         <a href="javascript:void(0)" onclick="flipAuth()" class="forgot-link small fw-bold text-info text-decoration-none"> Đăng nhập</a>
                                                     </div>
-                                                </form>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+                                <div id="forgotPage" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #1a1a1a; z-index: 10; border-radius: 15px; padding: 30px;">
+                                    <h4 class="text-center fw-bold mb-4 text-white">LẤY LẠI MẬT KHẨU</h4>
+                    
+                                    <div id="forgotStep1">
+                                        <div class="mb-4">
+                                            <label class="form-label small fw-bold text-light">GMAIL ĐĂNG KÝ</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-dark border-secondary text-black"><i class="bi bi-envelope"></i></span>
+                                                <input type="email" id="forgotEmail" class="form-control bg-dark text-black border-secondary shadow-none" placeholder="example@gmail.com">
+                                            </div>
+                                        </div>
+                                        <button type="button" id="btnSendOTP" class="btn btn-primary w-100 fw-bold py-2 mb-3" style="background: linear-gradient(45deg, #007bff, #ff4081); border: none;">GỬI MÃ XÁC NHẬN</button>
+                                    </div>
+
+                                    <div id="otpSection" style="display:none;">
+                                        <div class="mb-4 text-center">
+                                            <label class="form-label small fw-bold text-info">NHẬP MÃ OTP TỪ EMAIL</label>
+                                            <input type="text" id="otpInput" class="form-control bg-dark text-black border-secondary text-center fw-bold" style="letter-spacing: 8px; font-size: 20px;" placeholder="******">
+                                        </div>
+                                        <button type="button" id="btnVerifyOTP" class="btn btn-success w-100 fw-bold py-2" style="background: linear-gradient(45deg, #007bff, #ff4081);">XÁC THỰC NGAY</button>
+                                    </div>
+
+
+                                    <div class="text-center mt-5">
+                                        <a href="javascript:void(0)" onclick="flipAuth()" class="forgot-link small fw-bold text-info text-decoration-none">
+                                            <a href="javascript:void(0)" onclick="hideForgotPage()" class=" forgot-link text-decoration-none small">
+                                            <i class="bi bi-arrow-left"></i> Quay lại Đăng nhập
+                                        </a>
+                                    </div>
+
+                                        <div id="resetPasswordSection" class="reset-password-wrapper" style="display: none;">
+                                            <div class="card reset-card text-white mx-auto" style="max-width: 450px; width: 100%;">
+                                                <div class="card-body p-4 p-md-5">
+
+                                                    <h3 class="text-center fw-bold mb-4" style="color: #ff4081;">MẬT KHẨU MỚI</h3>
+
+                                                    <!-- NEW PASSWORD -->
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">MẬT KHẨU MỚI</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-info">
+                                                                <i class="bi bi-shield-lock"></i>
+                                                            </span>
+                                                            <input type="password" id="newPass"
+                                                                   class="form-control reset-input shadow-none"
+                                                                   placeholder="Tối thiểu 8 ký tự..." required>
+                                                            <span class="input-group-text bg-dark border-secondary toggle-password">
+                                                                <i class="bi bi-eye-slash text-secondary"></i>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- CONFIRM PASSWORD -->
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold text-light">NHẬP LẠI MẬT KHẨU</label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-dark border-secondary text-info">
+                                                                <i class="bi bi-shield-lock"></i>
+                                                            </span>
+                                                            <input type="password" id="confirmPass"
+                                                                   class="form-control reset-input shadow-none"
+                                                                   placeholder="Xác nhận lại..." required>
+                                                            <span class="input-group-text bg-dark border-secondary toggle-password">
+                                                                <i class="bi bi-eye-slash text-secondary"></i>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- BUTTON -->
+                                                    <button type="button"
+                                                            class="btn btn-primary w-100 btn-update-pass"
+                                                            style="background: linear-gradient(45deg, #007bff, #ff4081); border: none;">
+                                                        Cập nhật mật khẩu
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                </div>
                             </div>
                         </div>
                     </div>
-
                     @{
                         var session = HttpContextAccessor.HttpContext?.Session;
                         var userName = session?.GetString("User");
@@ -213,24 +317,65 @@
                             <i class="bi bi-person"></i>
                         </div>
                     }
-                    else
-                    {
-                        <div class="dropdown">
-                            <div class="icon-circle shadow-sm border border-primary" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
-                                <i class="bi bi-person-check-fill text-primary"></i>
+                        else
+                        {
+                            <div class="dropdown">
+                                <button class="icon-circle shadow-sm border-orange-neon border-0"
+                                        id="userMenu"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        style="cursor:pointer;">
+                                    <i class="bi bi-person-check-fill text-orange-neon"></i>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0"
+                                    aria-labelledby="userMenu">
+
+                                    <li class="px-3 py-2 border-bottom">
+                                        <small class="text-muted">Xin chào,</small>
+                                        <div class="fw-bold text-truncate"
+                                             style="max-width:150px;color:#ff4081;">
+                                            @userName
+                                        </div>
+                                    </li>
+
+                                    @if (session?.GetString("Role") == "Admin")
+                                    {
+                                        <li>
+                                            <a class="dropdown-item py-2 fw-bold text-primary"
+                                                   href="/Admin/AddProduct">
+                                                <i class="bi bi-shield-lock-fill me-2"></i>
+                                                QUẢN TRỊ VIÊN
+                                            </a>
+                                        </li>
+
+                                        <li><hr class="dropdown-divider"></li>
+                                    }
+
+                                    <li>
+                                        <a class="dropdown-item py-2 fw-bold" href="/User/Profile">
+                                            <i class="bi bi-person-bounding-box me-2"></i> HỒ SƠ
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item py-2"
+                                               href="/home/changepassword">
+                                            <i class="bi bi-key-fill me-2"></i>Đổi mật khẩu
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item py-2 text-danger fw-bold"
+                                               href="/Account/Logout">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                                        </a>
+                                    </li>
+                                </ul>
                             </div>
-                            <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userMenu" style="z-index: 10000;">
-                                <li class="px-3 py-2 border-bottom">
-                                    <small class="text-muted">Xin chào,</small>
-                                    <div class="fw-bold text-truncate" style="max-width: 150px; color: #ff4081;">@userName</div>
-                                </li>
-                                <li><a class="dropdown-item py-2" href="#"><i class="bi bi-person-circle me-2"></i>Hồ sơ</a></li>
-                                <li><a class="dropdown-item py-2" href="/home/changepassword"><i class="bi bi-person-circle me-2"></i>Đổi mật khẩu</a></li>
-                                <li><a class="dropdown-item py-2 text-danger fw-bold" href="/Account/Logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
-                            </ul>
-                        </div>
-                    }
-                </div>
+                        }
+
             </div>
         </nav>
     </header>
@@ -457,6 +602,7 @@
 </header>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
                 function submitLogin() {
@@ -509,5 +655,26 @@
             });
         }
     </script>
+    <script>
+                function searchProduct() {
+                var keyword = $('#searchInput').val().trim();
+
+                if (keyword === "") return;
+
+                // tách từ khóa để tìm liên quan
+                var words = keyword.split(' ').filter(x => x !== "");
+
+                // gửi query dạng nhiều từ
+                var query = words.join("+");
+
+                window.location.href = "/Product/Search?key=" + encodeURIComponent(query);
+                }
+                document.getElementById("searchInput").addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                searchProduct();
+                }
+                });
+    </script>
+            @RenderBody()
 </body>
 </html>

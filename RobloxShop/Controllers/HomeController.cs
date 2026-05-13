@@ -1,11 +1,13 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
-using RobloxShop.Models;
-using Microsoft.Data.SqlClient; // Thêm dòng này
 using Dapper;
 using MailKit.Net.Smtp;
-using MimeKit;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient; // Thêm dòng này
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using MimeKit;
+using RobloxShop.Data;
+using RobloxShop.Models;
+using System.Diagnostics;
 
 namespace RobloxShop.Controllers
 {
@@ -31,6 +33,7 @@ public IActionResult CayThueService()
 {
     return View();
 }
+
 
 // Trang Bán Acc
 public IActionResult BanAccService()
@@ -76,14 +79,16 @@ public IActionResult SendContact(string name, string phone, string message)
 
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, AppDbContext context)
         {
             _logger = logger;
+            _context = context;
         }
-
+        private readonly AppDbContext _context;
         public IActionResult Index()
         {
-            return View();
+            var products = _context.Products.ToList();
+            return View(products);
         }
         public IActionResult ChangePassword()
         {
@@ -117,5 +122,8 @@ public IActionResult SendContact(string name, string phone, string message)
         {
             return View();
         }
+
     }
+
 }
+

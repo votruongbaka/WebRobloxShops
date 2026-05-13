@@ -1,0 +1,111 @@
+﻿@model RobloxShop.Models.User
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<div class="container mt-4">
+    <h3 class="text-white">Thông tin tài khoản</h3>
+
+    <div class="mb-4">
+        <label class="text-white">Email</label>
+        <div class="d-flex">
+            <input class="form-control bg-dark text-black border-secondary shadow-none" value="@Model.Email" readonly />
+            <buttton class="input-group-text bg-dark border-secondary toggle-password" style="background-color: #ff4081; cursor: pointer;" onclick="showChangeEmail()">Đổi</buttton>
+        </div>
+       
+        <div id="changeEmailBox" style="display:none;" class="mt-2">
+            <input id="newEmail" autocomplete="off" class="form-control bg-dark text-black border-secondary shadow-none" placeholder="Nhập email mới (@@gmail.com)" />
+            @* QUAN TRỌNG: Đã thêm onclick="changeEmail()" *@
+            <button class="btn text-white m-2 fw-bold" style="background-color: #ff4081; border: none;" onclick="changeEmail()">Xác nhận đổi Email</button>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <label class="text-white">Mã BVKT <span style="color:red">*</span></label>
+        <div id="bvDisplay">
+            <input type="password" value="****" class="form-control bg-dark text-black border-secondary shadow-none" readonly />
+            @* QUAN TRỌNG: Đã thêm onclick="showBV()" *@
+            <button class="btn text-white m-2 fw-bold" style="background-color: #ff4081; border: none;" onclick="showBV()">Thiết lập / đổi</button>
+        </div>
+
+        <div id="bvInput" style="display:none;" class="mt-2">
+            <input id="bvCode" maxlength="4" autocomplete="off" class="form-control mb-2 bg-dark text-black border-secondary shadow-none" placeholder="Nhập 4 số bảo vệ" />
+            @* QUAN TRỌNG: Đã thêm onclick="saveBV()" *@
+            <button class="btn btn-success" style="background-color: darkcyan; border: none;" onclick="saveBV()">Lưu mã bảo vệ</button>
+        </div>
+    </div>
+
+    <button class="input-group-text bg-dark border-secondary toggle-password" style="background-color: #ff4081; cursor: pointer;" onclick="goHistory()">Xem lịch sử mua</button>
+</div>
+
+@* Sửa lại thẻ script cho đúng chính tả *@
+<script>
+    function showChangeEmail() {
+        document.getElementById("changeEmailBox").style.display = "block";
+    }
+
+    function showBV() {
+        document.getElementById("bvInput").style.display = "block";
+        document.getElementById("bvDisplay").style.display = "none";
+    }
+
+        function changeEmail() {
+        let email = document.getElementById("newEmail").value;
+        if (!email.includes("@@gmail.com")) {
+            alert("Vui lòng nhập đúng định dạng Gmail!");
+            return;
+        }
+
+        // YÊU CẦU NHẬP MÃ BẢO VỆ TRƯỚC KHI ĐỔI EMAIL
+        let code = prompt("Nhập mã bảo vệ hiện tại để xác nhận đổi Email:");
+        if (!code) return;
+
+        fetch(`/User/ChangeEmail?email=${encodeURIComponent(email)}&code=${code}`, {
+            method: 'POST'
+        }).then(res => {
+            if (res.ok) {
+                alert("Đổi email thành công!");
+                location.reload();
+            } else {
+                // Hiển thị lỗi từ server (ví dụ: Sai mã bảo vệ)
+                res.text().then(text => alert(text));
+            }
+        });
+    }
+
+    function saveBV() {
+        let newCode = document.getElementById("bvCode").value;
+        if (newCode.length !== 4) {
+            alert("Mã bảo vệ mới phải có đúng 4 số!");
+            return;
+        }
+
+        let oldCode = "";
+        // Kiểm tra xem người dùng đã có mã chưa (dựa vào giao diện hoặc dữ liệu)
+        // Nếu là đổi mã, yêu cầu nhập mã cũ
+        oldCode = prompt("Nhập mã bảo vệ hiện tại (nếu là lần đầu thiết lập hãy để trống):");
+
+        fetch('/User/SaveBV', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                oldCode: oldCode,
+                newCode: newCode
+            })
+        }).then(res => {
+            if (res.ok) {
+                alert("Thiết lập mã bảo vệ thành công!");
+                location.reload();
+            } else {
+                res.text().then(text => alert(text));
+            }
+        });
+    }
+
+    function goHistory() {
+        let code = prompt("Nhập mã bảo vệ (4 số) để xem lịch sử:");
+        if (code) {
+            window.location.href = "/User/History?code=" + code;
+        }
+    }
+</script>
