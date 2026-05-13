@@ -146,7 +146,17 @@ body {
             color: #ff4081 !important;
         }
 
+/* Đảm bảo khối chứa menu không bị cắt cụt */
+.navbar, .nav-links-container {
+    overflow: visible !important;
+}
 
+/* Ép menu dropdown hiển thị khi có class show (của Bootstrap) */
+.dropdown-menu.show {
+    display: block !important;
+    opacity: 1;
+    visibility: visible;
+}
 
 /* 4. Các nút bổ trợ */
 .btn-nap-tien {
@@ -172,6 +182,7 @@ body {
     justify-content: center;
     cursor: pointer;
     transition: 0.3s;
+   
 }
 
     .icon-circle i {
@@ -184,6 +195,49 @@ body {
         transform: scale(1.1); /* Phóng to nhẹ */
         box-shadow: 0 0 10px #ff4081;
     }
+
+
+/* Đảm bảo menu dropdown luôn nổi lên trên cùng */
+.dropdown-menu {
+    z-index: 1050 !important;
+    margin-top: 10px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+}
+
+.dropdown,
+#userMenu {
+    position: relative;
+    z-index: 2000 !important; /* FIX */
+}
+
+/* Thêm hiệu ứng di chuột cho icon khi đã login */
+.icon-circle#userMenu:hover {
+    background-color: #f0f2f5;
+    transform: scale(1.05);
+    transition: all 0.2s;
+}
+/* Màu viền cam dạ quang + hiệu ứng phát sáng nhẹ */
+.border-orange-neon {
+    border: 1px solid #FF5F15 !important;
+    box-shadow: 0 0 5px #FF5F15, inset 0 0 5px #FF5F15 !important;
+}
+
+/* Màu icon cam dạ quang */
+.text-orange-neon {
+    color: #FF5F15 !important;
+    text-shadow: 0 0 8px #FF5F15;
+}
+
+/* Hiệu ứng khi di chuột vào (Hover) */
+.icon-circle.border-orange-neon:hover {
+    background-color: rgba(255, 95, 21, 0.15);
+    box-shadow: 0 0 15px #FF5F15 !important;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
 /* Khung thẻ dịch vụ */
 .service-card {
     background-color: #252525 !important; /* Màu xám đậm cho thẻ */
@@ -490,6 +544,18 @@ body {
     #authModal a.forgot-link:hover {
         color: #ff4081 !important;
     }
+
+#authModal .form-control:-webkit-autofill,
+#authModal .form-control:-webkit-autofill:hover,
+#authModal .form-control:-webkit-autofill:focus,
+#authModal .form-control:-webkit-autofill:active {
+    /* Dùng shadow để đè màu xanh mặc định của trình duyệt */
+    -webkit-box-shadow: 0 0 0 30px beige inset !important;
+    /* Ép màu chữ luôn là đen */
+    -webkit-text-fill-color: black !important;
+    /* Ngăn trình duyệt thay đổi font hoặc độ bóng */
+    transition: background-color 5000s ease-in-out 0s;
+}
 /* Style cho Icon Mạng xã hội */
 /* Icon chung */
 .social-icon i{
@@ -619,4 +685,94 @@ body {
     .carousel-inner, .carousel-item img {
         height: 250px;
     }
+}
+
+/*hiệu ứng đăng nhập đăng ký theo yêu cầu*/
+@keyframes shake-invalid {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-8px);
+    }
+}
+
+/* 2. Khi nhập SAI (Viền đỏ + Rung) */
+.is-invalid-shake {
+    animation: shake-invalid 0.3s ease-in-out !important;
+    border: 2px solid #dc3545 !important; /* Đỏ rực */
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.5) !important;
+}
+
+/* 3. Khi nhập ĐÚNG (Viền xanh lá) */
+.is-valid-custom {
+    border: 2px solid #28a745 !important; /* Xanh lá */
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.5) !important;
+}
+
+/* 4. Tùy chỉnh màu chữ lỗi hiện dưới ô nhập (nếu bạn có dùng thẻ small/span lỗi) */
+.text-error-custom {
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Đảm bảo màu nền beige không bị mất khi có class validation */
+#authModal .form-control.is-valid-custom,
+#authModal .form-control.is-invalid-shake {
+    background-color: beige !important;
+}
+
+.toggle-password {
+    transition: 0.2s;
+}
+
+.toggle-password:hover {
+    color: #ff4081;    
+    transform: scale(1.2)    ;
+}
+
+/* Ẩn khối reset password khi mới load trang */
+.reset-password-wrapper {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    z-index: 1055;
+    /* FIX QUAN TRỌNG */
+    pointer-events: none;
+}
+
+    .reset-password-wrapper.active {
+        display: flex;
+        pointer-events: auto;
+    }
+
+#forgotPage {
+    display: none;
+}
+
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto !important;
+}
+
+    body.modal-open {
+        overflow: auto !important;
+        padding-right: 0 !important;
+    }
+
+/* FIX backdrop lỗi */
+.modal-backdrop {
+    display: none !important;
 }

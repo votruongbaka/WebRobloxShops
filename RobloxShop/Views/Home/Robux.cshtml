@@ -3,174 +3,256 @@
 }
 
 <div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 rounded shadow-sm">
-        <h4 class="fw-bold mb-0">Robux VNG Auto</h4>
-        <div class="d-flex gap-2">
-            <button class="btn btn-outline-secondary btn-sm">Xoá</button>
-            <div class="input-group">
-                <input type="text" class="form-control" placeholder="Tìm kiếm">
-                <button class="btn btn-primary"><i class="bi bi-search"></i> Tìm</button>
-            </div>
-            <select class="form-select w-auto">
-                <option>Chọn dịch vụ</option>
-            </select>
-        </div>
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 bg-dark p-3 rounded shadow-sm">
+        <h4 class="fw-bold mb-0 text-white">Robux VNG Auto</h4>
     </div>
 
+    <!-- LIST -->
     <div class="row g-3">
-    <div class="col-6 col-md-4 col-lg-2-4" 
-         data-bs-toggle="modal" 
-         data-bs-target="#modalNapRobux"
-         data-goi="40 Robux" 
-         data-gia="23.000 VNĐ"
-         style="cursor: pointer;">
-         
-        <div class="card h-100 border-0 shadow-sm robux-card">
-            <div class="position-relative p-2">
-                <img src="~/images/40-robux.webp" class="card-img-top rounded-3" alt="Robux">
-                <div class="badge-robux">
-                    <span class="fw-bold text-dark">⬡ 40</span>
+
+        <!-- CARD -->
+        <div class="col-6 col-md-4 col-lg-2-4"
+             onclick="selectRobux(this)"
+             data-bs-toggle="modal"
+             data-bs-target="#modalNapRobux"
+             data-goi="40 Robux"
+             data-gia="23000"
+             data-img="/images/40-robux.webp">
+
+            <div class="card robux-card h-100 border-0 shadow-sm">
+                <div class="position-relative p-2">
+                    <img src="/images/40-robux.webp" class="card-img-top rounded-3">
+                    <div class="badge-robux">⬡ 40</div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">40 Robux</h6>
+                    <p class="text-warning fw-bold mb-0">23.000đ</p>
                 </div>
             </div>
-            <div class="card-body">
-                <h6 class="card-title fw-bold">40 Robux</h6>
-                <p class="text-primary fw-bold mb-0">23.000đ</p>
-            </div>
         </div>
-    </div>
-    <div class="col-6 col-md-4 col-lg-2-4" 
-            data-bs-toggle="modal" 
-            data-bs-target="#modalNapRobux"
-            data-goi="55 Robux" 
-            data-gia="29.000 VNĐ" 
-            style="cursor: pointer;">
-     
-    <div class="card h-100 border-0 shadow-sm robux-card">
-        <div class="position-relative p-2">
-            <img src="~/images/55-robux.jpeg" class="card-img-top rounded-3" alt="Robux">
-            <div class="badge-robux">
-                 <span class="fw-bold text-dark">⬡ 55</span>
-            </div>
-        </div>
-        <div class="card-body">
-            <h6 class="card-title fw-bold">55 Robux</h6>
-            <p class="text-primary fw-bold mb-0">29.000đ</p>
-        </div>
-    </div>
-</div>
-    <div class="col-6 col-md-4 col-lg-2-4" 
-            data-bs-toggle="modal" 
-            data-bs-target="#modalNapRobux"
-            data-goi="80 Robux" 
-            data-gia="35.000 VNĐ" 
-            style="cursor: pointer;">
-     
-    <div class="card h-100 border-0 shadow-sm robux-card">
-        <div class="position-relative p-2">
-            <img src="~/images/55-robux.jpeg" class="card-img-top rounded-3" alt="Robux">
-            <div class="badge-robux">
-                 <span class="fw-bold text-dark">⬡ 80</span>
-            </div>
-        </div>
-        <div class="card-body">
-            <h6 class="card-title fw-bold">80 Robux</h6>
-            <p class="text-primary fw-bold mb-0">35.000đ</p>
-        </div>
-    </div>
-</div>
-    <div class="col-6 col-md-4 col-lg-2-4" 
-            data-bs-toggle="modal" 
-            data-bs-target="#modalNapRobux"
-            data-goi="145 Robux" 
-            data-gia="72.000 VNĐ" 
-            style="cursor: pointer;">
-     
-    <div class="card h-100 border-0 shadow-sm robux-card">
-        <div class="position-relative p-2">
-            <img src="~/images/145-robux.png" class="card-img-top rounded-3" alt="Robux">
-            <div class="badge-robux">
-                 <span class="fw-bold text-dark">⬡ 145</span>
-            </div>
-        </div>
-        <div class="card-body">
-            <h6 class="card-title fw-bold">145 Robux</h6>
-            <p class="text-primary fw-bold mb-0">72.000đ</p>
-        </div>
-    </div>
-</div>
-    </div>
 
-        
+        <!-- CARD -->
+        <div class="col-6 col-md-4 col-lg-2-4"
+             onclick="selectRobux(this)"
+             data-bs-toggle="modal"
+             data-bs-target="#modalNapRobux"
+             data-goi="55 Robux"
+             data-gia="29000"
+             data-img="/images/55-robux.jpeg">
+
+            <div class="card robux-card h-100 border-0 shadow-sm">
+                <div class="position-relative p-2">
+                    <img src="/images/55-robux.jpeg" class="card-img-top rounded-3">
+                    <div class="badge-robux">⬡ 55</div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">55 Robux</h6>
+                    <p class="text-warning fw-bold mb-0">29.000đ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-6 col-md-4 col-lg-2-4"
+             onclick="selectRobux(this)"
+             data-bs-toggle="modal"
+             data-bs-target="#modalNapRobux"
+             data-goi="80 Robux"
+             data-gia="35000"
+             data-img="/images/55-robux.jpeg">
+
+            <div class="card robux-card h-100 border-0 shadow-sm">
+                <div class="position-relative p-2">
+                    <img src="/images/55-robux.jpeg" class="card-img-top rounded-3">
+                    <div class="badge-robux">⬡ 80</div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">80 Robux</h6>
+                    <p class="text-warning fw-bold mb-0">35.000đ</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="col-6 col-md-4 col-lg-2-4"
+             onclick="selectRobux(this)"
+             data-bs-toggle="modal"
+             data-bs-target="#modalNapRobux"
+             data-goi="145 Robux"
+             data-gia="72000"
+             data-img="/images/145-robux.png">
+
+            <div class="card robux-card h-100 border-0 shadow-sm">
+                <div class="position-relative p-2">
+                    <img src="/images/145-robux.png" class="card-img-top rounded-3">
+                    <div class="badge-robux">⬡ 145</div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">145 Robux</h6>
+                    <p class="text-warning fw-bold mb-0">72.000đ</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-<div class="modal fade" id="modalNapRobux" tabindex="-1" aria-hidden="true">
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalNapRobux">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+        <div class="modal-content modal-dark border-0 shadow-lg">
+
             <div class="modal-header border-0">
-                <h5 class="modal-title w-100 text-center fw-bold mt-2" style="color: rgb(0, 0, 0);" >Xác nhận thanh toán</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="w-100 text-center fw-bold text-white">Xác nhận thanh toán</h5>
+                <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body px-4">
-                <p class="fw-bold mb-2" style="color: rgb(0, 0, 0);" >Thông tin yêu cầu</p>
-                <div class="bg-light p-3 rounded-3 d-flex justify-content-between mb-3">
-                    <span class="text-secondary">Gói</span>
-                    <span class="fw-bold" id="selectedGoi" style="color: rgb(0, 0, 0);" >40 Robux</span>
+
+            <div class="modal-body">
+
+                <div class="box-info">
+                    <span>Gói</span>
+                    <span id="selectedGoi"></span>
                 </div>
 
-                <div class="bg-light p-3 rounded-3 mb-3">
-                    <label class="text-secondary small mb-2 d-block">Nhập mã giảm giá</label>
-                    <div class="input-group">
-                        <input type="text" class="form-control border-0 bg-white" placeholder="NHẬP MÃ GIẢM GIÁ">
-                        <button class="btn btn-primary px-4 shadow-sm" style="border-radius: 8px;">Áp dụng</button>
-                    </div>
+                <div class="box-info">
+                    <span>Tổng</span>
+                    <span id="selectedGia" class="text-warning fw-bold"></span>
                 </div>
 
-                <div class="bg-light p-3 rounded-3 d-flex justify-content-between mb-4">
-                    <span class="text-secondary">Tổng thanh toán</span>
-                    <span class="fw-bold text-primary" id="selectedGia">23.000 VNĐ</span>
-                </div>
+                <div class="d-flex gap-2 mt-3">
 
-                <p class="fw-bold mb-2" style="color: rgb(0, 0, 0);">Thông tin người dùng</p>
-                <div class="border p-3 rounded-3 mb-4">
-                    <label class="fw-bold small mb-2 d-block" style="color: rgb(0, 0, 0);" >Tài khoản Roblox</label>
-                    <input type="text" class="form-control bg-light border-0" placeholder="Tài khoản Roblox">
-                </div>
-
-                <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
-                    <button class="btn btn-outline-primary w-100 py-2" style="border-radius: 10px;">
-                        <i class="bi bi-cart-plus-fill fs-5"></i>
+                    <button class="btn btn-cart w-50" style="background: linear-gradient(45deg, #ff4081); border: none;" onclick="addToCart()">
+                        🛒 Giỏ hàng
                     </button>
-                    <span class="text-muted small">hoặc</span>
-                    <button class="btn btn-primary w-100 py-2 fw-bold shadow" style="border-radius: 10px; background-color: #1e4bd9;">
-                        Xác Nhận
+
+                    <button class="btn btn-buy w-50" style="background: linear-gradient(45deg,#007bff, #ff4081); border: none;" onclick="buyNow()">
+                        ⚡ Mua ngay
                     </button>
+
                 </div>
+
             </div>
         </div>
     </div>
 </div>
+
 <style>
-    /* CSS để làm cho giống ảnh nhất */
+    body {
+        background: #0f172a;
+    }
+
+    /* CARD */
     .robux-card {
-        transition: transform 0.2s;
-        cursor: pointer;
+        background: #1e293b;
+        color: white;
+        border-radius: 12px;
+        transition: 0.2s;
     }
-    .robux-card:hover {
-        transform: translateY(-5px);
-    }
+
+        .robux-card:hover {
+            transform: translateY(-5px);
+        }
+
+    /* BADGE */
     .badge-robux {
         position: absolute;
-        bottom: 15px;
+        bottom: 10px;
         left: 50%;
         transform: translateX(-50%);
-        background: rgb(255, 255, 255);
-        padding: 2px 15px;
-        border-radius: 5px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        background: #facc15;
+        color: black;
+        padding: 3px 12px;
+        border-radius: 6px;
+        font-weight: bold;
     }
-    /* Chia 5 cột trên màn hình máy tính */
+
+    /* MODAL */
+    .modal-dark {
+        background: #1e293b;
+        color: white;
+        border-radius: 20px;
+    }
+
+    /* BOX */
+    .box-info {
+        background: #334155;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    /* BUTTON */
+    .btn-cart {
+        border: 1px solid #3b82f6;
+        color: white;
+    }
+
+        .btn-cart:hover {
+            background: #3b82f6;
+            color: aqua;
+        }
+
+    .btn-buy {
+        color: white;
+    }
+
+        .btn-buy:hover {
+            color: aqua;
+            opacity: 0.9;
+        }
+
     @@media (min-width: 992px) {
         .col-lg-2-4 {
             width: 20%;
         }
     }
 </style>
+
+<script>
+    let selectedProduct = {};
+
+    function selectRobux(el) {
+        const goi = el.getAttribute("data-goi");
+        const gia = parseInt(el.getAttribute("data-gia"));
+        const img = el.getAttribute("data-img");
+
+        selectedProduct = {
+            id: goi.replace(/\s/g, ""),
+            name: goi,
+            price: gia,
+            image: img
+        };
+
+        document.getElementById("selectedGoi").innerText = goi;
+        document.getElementById("selectedGia").innerText = gia.toLocaleString() + " VNĐ";
+    }
+
+    function addToCart() {
+        const isLogin = '@(Context.Session.GetString("User") ?? "")';
+
+        if (!isLogin) {
+            alert("Vui lòng đăng nhập!");
+            return;
+        }
+
+        if (!selectedProduct.name) {
+            alert("Chưa chọn gói!");
+            return;
+        }
+
+        const url = `/Cart/AddToCart?id=${selectedProduct.id}
+            &name=${encodeURIComponent(selectedProduct.name)}
+            &price=${selectedProduct.price}
+            &image=${encodeURIComponent(selectedProduct.image)}`;
+
+        window.location.href = url;
+    }
+
+    function buyNow() {
+        addToCart(); // tạm dùng chung logic
+    }
+</script>

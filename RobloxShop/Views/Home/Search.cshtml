@@ -1,0 +1,52 @@
+﻿@model List<RobloxShop.Models.Product>
+
+<h3 style="margin-top: 30px" class="text-white fw-bold">
+    🔎 Kết quả tìm kiếm
+</h3>
+
+<div class="container mt-4">
+    <div class="row g-3">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var p in Model)
+            {
+                <div class="col-6 col-md-3">
+                    <div class="card service-card">
+
+                        <div class="position-relative">
+                            <img src="@(p.ImageUrl ?? "/images/service1.png")"
+                                 class="card-img-top"
+                                 alt="@p.Name">
+
+                            <span class="badge-category">
+                                @(p.Category ?? "Dịch vụ")
+                            </span>
+                        </div>
+
+                        <div class="card-body text-center">
+
+                            <h6 class="card-title fw-bold text-white">
+                                @(p.Name ?? "Không có tên")
+                            </h6>
+
+                            <p class="text-warning fw-bold mb-2" style="font-size: 0.9rem;">
+                                @p.Price.ToString("N0") VNĐ
+                            </p>
+
+                            <a href="/Home/Robux" class="btn btn-buy-now w-100">
+                                MUA NGAY
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-white">Không tìm thấy sản phẩm 😢</p>
+        }
+
+    </div>
+</div>

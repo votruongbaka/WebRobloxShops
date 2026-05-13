@@ -1,12 +1,11 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// ==========================================
+// 1. CÁC HÀM TOÀN CỤC (UI & CHAT)
+// ==========================================
 
-// Write your JavaScript code.
-function sendMessage(){
+function sendMessage() {
     let input = document.getElementById("messageInput");
     let message = input.value.trim();
-    if(message === "") return;
-
+    if (message === "") return;
     let chatBody = document.getElementById("chatBody");
 
     let userMsg = document.createElement("div");
@@ -22,130 +21,216 @@ function sendMessage(){
     input.value = "";
     chatBody.scrollTop = chatBody.scrollHeight;
 }
-document.addEventListener("DOMContentLoaded", function(){
 
-    const toggle = document.getElementById("chatToggle");
-    const chatBox = document.getElementById("chatBox");
-    const closeBtn = document.getElementById("closeChat");
+function flipAuth() {
+    $('.auth-flip-card-inner').toggleClass('flipped');
+}
 
-    toggle.addEventListener("click", () => {
-        chatBox.style.display = "flex";
-    });
-
-    closeBtn.addEventListener("click", () => {
-        chatBox.style.display = "none";
-    });
-
-    // KÉO DI CHUYỂN
-    let isDragging = false;
-    let offsetX, offsetY;
-
-    toggle.addEventListener("mousedown", function(e){
-        isDragging = true;
-        offsetX = e.clientX - toggle.offsetLeft;
-        offsetY = e.clientY - toggle.offsetTop;
-    });
-
-    document.addEventListener("mousemove", function(e){
-        if(isDragging){
-            toggle.style.left = (e.clientX - offsetX) + "px";
-            toggle.style.top = (e.clientY - offsetY) + "px";
-            toggle.style.right = "auto";
-            toggle.style.bottom = "auto";
-        }
-    });
-
-    document.addEventListener("mouseup", function(){
-        isDragging = false;
-    });
-
-});
-$(document).ready(function () {
-    // Lắng nghe sự kiện click vào các ô mệnh giá
-    $('.menh-gia-item').click(function () {
-        // Xóa class active của tất cả các ô cùng cấp
-        $('.menh-gia-item').removeClass('active');
-        
-        // Thêm class active vào ô vừa nhấn
-        $(this).addClass('active');
-        
-        // In thử ra console để kiểm tra xem đã chạy chưa
-        console.log("Đã chọn: " + $(this).find('.fw-bold').text());
-    });
-});
-$('.item-robux').click(function() {
-    // Lấy tên gói và giá tiền từ cái card vừa click
-    var tenGoi = $(this).find('.text-secondary.small').text();
-    var giaTien = $(this).find('.text-primary').text();
-
-    // Gán vào Modal
-    $('#selectedGoi').text(tenGoi);
-    $('#selectedGia').text(giaTien + " VNĐ");
-    
-    // Hiện Modal (nếu bạn không dùng thuộc tính data-bs-toggle ở Bước 2)
-    $('#modalNapRobux').modal('show');
-});
-document.addEventListener('DOMContentLoaded', function () {
-    // 1. Tìm Modal nạp Robux
-    var modalElement = document.getElementById('modalNapRobux');
-
-    // Kiểm tra nếu trang hiện tại có Modal này thì mới chạy code
-    if (modalElement) {
-        modalElement.addEventListener('show.bs.modal', function (event) {
-            // 'event.relatedTarget' là cái card bạn vừa click vào
-            var card = event.relatedTarget;
-
-            // 2. Lấy dữ liệu từ thuộc tính data-
-            var tenGoi = card.getAttribute('data-goi');
-            var giaTien = card.getAttribute('data-gia');
-
-            // 3. Tìm các phần tử bên trong Modal để đổ dữ liệu vào
-            var spanGoi = modalElement.querySelector('#selectedGoi');
-            var spanGia = modalElement.querySelector('#selectedGia');
-
-            // 4. Cập nhật giao diện
-            if (spanGoi) spanGoi.textContent = tenGoi;
-            if (spanGia) spanGia.textContent = giaTien;
-            
-            // (Tùy chọn) Log ra console để bạn dễ kiểm tra khi code
-            console.log("Đang mở gói: " + tenGoi + " với giá " + giaTia);
-        });
-    }
-});
-
-    function flipAuth() {
-        document.getElementById('authFlipCard').querySelector('.auth-flip-card-inner').classList.toggle('flipped');
-    }
-
-function submitRegister() {
-    var formData = {
-        username: $('#regUser').val(),
-        phone: $('#regPhone').val(),
-        email: $('#regEmail').val(),
-        password: $('#regPass').val()
-    };
-
-    $.ajax({
-        url: '/Account/Register',
-        type: 'POST',
-        data: formData,
-        success: function (response) {
-            // Nếu thành công
-            $('#registerMsg').removeClass('alert-danger').addClass('alert-success').text(response).show();
-            setTimeout(function () {
-                location.reload(); // Đăng ký xong thì load lại trang để đăng nhập
-            }, 1500);
-        },
-        error: function (xhr) {
-            // Nếu có lỗi (BadRequest) - Lấy dòng chữ lỗi từ C# hiện lên
-            $('#registerMsg').removeClass('alert-success').addClass('alert-danger').text(xhr.responseText).show();
-        }
-    });
-    $(document).ready(function () {
-        // Khởi tạo lại tất cả dropdown của Bootstrap khi trang load xong
-        var dropdownElementList = [].slice.call(document.querySelectorAll('[data-bs-toggle="dropdown"]'))
-        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
-            return new bootstrap.Dropdown(dropdownToggleEl)
-        });
+function showForgotPage() {
+    $('#authFlipCard').fadeOut(300, function () {
+        // Reset về trạng thái ban đầu khi mở
+        $('#forgotStep1').show();
+        $('#otpSection').hide();
+        $('#resetPasswordSection').hide();
+        $('.reset-password-wrapper').addClass('active');
+        $('#forgotPage').fadeIn(300);
     });
 }
+
+function hideForgotPage() {
+    $('#forgotPage').fadeOut(300, function () {
+        $('.reset-password-wrapper').removeClass('active');
+        $('#authFlipCard').fadeIn(300);
+    });
+}
+
+// ==========================================
+// 2. KHỞI TẠO VÀ XỬ LÝ SỰ KIỆN (READY)
+// ==========================================
+
+$(document).ready(function () {
+
+    // --- HIỆN/ẨN MẬT KHẨU ---
+    $(document).on("click", ".toggle-password", function () {
+        let input = $(this).closest('.input-group').find('input');
+        let icon = $(this).find("i");
+        if (input.attr("type") === "password") {
+            input.attr("type", "text");
+            icon.removeClass("bi-eye-slash").addClass("bi-eye");
+        } else {
+            input.attr("type", "password");
+            icon.removeClass("bi-eye").addClass("bi-eye-slash");
+        }
+    });
+
+    // --- BƯỚC 1: GỬI OTP & KIỂM TRA TÀI KHOẢN ---
+    // Bước 1: Gửi OTP
+    $('#btnSendOTP').on('click', function () {
+        let emailVal = $('#forgotEmail').val().trim(); // Khai báo biến
+        if (!emailVal) { alert("Vui lòng nhập Email!"); return; }
+
+        $.post('/MK/SendOTP', { email: emailVal })
+            .done(() => {
+                alert("Mã OTP đã gửi!");
+                $('#forgotStep1').hide();
+                $('#otpSection').fadeIn();
+            })
+            .fail((xhr) => alert(xhr.status === 404 ? "Tài khoản không tồn tại!" : "Lỗi server"));
+    });
+
+    // Bước 2: Xác thực OTP
+    $('#btnVerifyOTP').on('click', function () {
+        let otpVal = $('#otpInput').val().trim(); // Khai báo biến
+        if (!otpVal) { alert("Vui lòng nhập OTP!"); return; }
+
+        // Sửa lỗi 404: Đổi từ /Account/ thành /MK/
+        $.post('/MK/VerifyOTP', { otpInput: otpVal })
+            .done(function (res) {
+                if (res.success || res === true) {
+                    $('#otpSection').hide();
+                    $('#resetPasswordSection').fadeIn();
+                } else {
+                    alert("Mã OTP sai!");
+                }
+            });
+    });
+
+    // --- BƯỚC 3: CẬP NHẬT MẬT KHẨU MỚI (SAU KHI HASH) ---
+    $('.btn-update-pass').on('click', function () {
+        let nPass = $('#newPass').val();
+        let cPass = $('#confirmPass').val();
+
+        // Regex kiểm tra độ mạnh mật khẩu
+        const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+        if (!passRegex.test(nPass)) {
+            alert("Mật khẩu cần ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt!");
+            return;
+        }
+        if (nPass !== cPass) {
+            alert("Mật khẩu xác nhận không khớp!");
+            return;
+        }
+
+        let $btn = $(this);
+        $btn.prop('disabled', true).text('Đang cập nhật mật khẩu...');
+
+        $.post('/MK/ResetPassword', { password: nPass })
+            .done(function () {
+                alert("Chúc mừng! Bạn đã đổi mật khẩu thành công. Vui lòng đăng nhập lại.");
+                location.reload(); // Reload để quay về trang chủ hoặc hiện modal login
+            })
+            .fail((xhr) => {
+                alert("Lỗi khi cập nhật mật khẩu: " + xhr.responseText);
+                $btn.prop('disabled', false).text('Cập nhật mật khẩu');
+            });
+    });
+
+    // --- MỞ MODAL QUÊN MK TỪ LOGIN ---
+    $(document).on("click", "#openForgotPwd", function (e) {
+        e.preventDefault();
+        showForgotPage();
+    });
+        // ==========================================
+    // VALIDATION ĐĂNG KÝ
+    // ==========================================
+
+    function applyValidation(element, isValid) {
+        if (isValid) {
+            element.removeClass("is-invalid-shake")
+                   .addClass("is-valid-custom");
+        } else {
+            element.removeClass("is-valid-custom")
+                   .addClass("is-invalid-shake");
+        }
+    }
+
+    // Validate Gmail
+    $("#regEmail").on("input blur", function () {
+        let val = $(this).val().trim();
+
+        // FIX: chỉ 1 @
+        let gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+        applyValidation($(this), gmailRegex.test(val));
+    });
+
+    // Validate SĐT
+    $("#regPhone").on("input blur", function () {
+        let val = $(this).val().trim();
+
+        // đúng 10 số
+        let phoneRegex = /^[0-9]{10}$/;
+
+        applyValidation($(this), phoneRegex.test(val));
+    });
+
+    // Validate Password mạnh
+    $("#regPass").on("input blur", function () {
+        let val = $(this).val();
+
+        let passRegex =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+        applyValidation($(this), passRegex.test(val));
+    });
+
+    // Validate Username
+    $("#regUser").on("input blur", function () {
+        let val = $(this).val().trim();
+
+        applyValidation($(this), val.length >= 4);
+    });
+
+// VALIDATE PASSWORD RESET
+$("#newPass").on("input", function () {
+
+    let val = $(this).val();
+
+    let passRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@@$!%*?&]).{8,}$/;
+
+    if (passRegex.test(val)) {
+
+        $(this)
+            .removeClass("is-invalid-shake")
+            .addClass("is-valid-custom");
+
+        $("#newPassError").text("");
+
+    } else {
+
+        $(this)
+            .removeClass("is-valid-custom")
+            .addClass("is-invalid-shake");
+
+        $("#newPassError")
+            .text("Mật khẩu phải có chữ hoa, chữ thường, số và ký tự đặc biệt");
+    }
+});
+
+$("#confirmPass").on("input", function () {
+
+    let pass = $("#newPass").val();
+    let confirm = $(this).val();
+
+    if (pass === confirm && confirm !== "") {
+
+        $(this)
+            .removeClass("is-invalid-shake")
+            .addClass("is-valid-custom");
+
+        $("#confirmPassError").text("");
+
+    } else {
+
+        $(this)
+            .removeClass("is-valid-custom")
+            .addClass("is-invalid-shake");
+
+        $("#confirmPassError")
+            .text("Mật khẩu xác nhận không khớp");
+    }
+});
+
+});

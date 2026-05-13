@@ -1,54 +1,96 @@
 using Microsoft.AspNetCore.Mvc;
+using RobloxShop.Data;
+using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 
 public class CartController : Controller
 {
-    // Hiển thị trang giỏ hàng
+    private readonly AppDbContext _context;
+    public CartController(AppDbContext context)
+    {
+        _context = context;
+    }
+    // Trang giỏ hàng
     public IActionResult Index()
     {
-        var cart = GetCartItems();
+        var user = HttpContext.Session.GetString("User");
+
+        if (string.IsNullOrEmpty(user))
+            return Redirect("/");
+
+        var cart = _context.Cart
+            .Where(x => x.UserEmail == user)
+            .ToList();
+
         return View(cart);
     }
 
-    // Chức năng Thêm sản phẩm
+    // Thêm sản phẩm vào giỏ
     public IActionResult AddToCart(string id, string name, int price, string image)
     {
-        var cart = GetCartItems();
-        var item = cart.Find(p => p.ProductId == id);
+        var user = HttpContext.Session.GetString("User");
 
-        if (item != null) {
-            item.Quantity++;
-        } else {
-            cart.Add(new CartItem { ProductId = id, ProductName = name, Price = price, Image = image, Quantity = 1 });
+        if (string.IsNullOrEmpty(user))
+        {
+            TempData["Error"] = "Vui lòng đăng nhập!";
+            return Redirect("/");
         }
 
-        SaveCartSession(cart);
-        return RedirectToAction("Index");
+        var item = _context.Cart
+            .FirstOrDefault(x => x.UserEmail == user && x.ProductId == id);
+
+        if (item != null)
+        {
+            item.Quantity++;
+        }
+        else
+        {
+            _context.Cart.Add(new CartItem
+            {
+                UserEmail = user,
+                ProductId = id,
+                ProductName = name,
+                Price = price,
+                Image = image,
+                Quantity = 1
+            });
+        }
+
+        _context.SaveChanges();
+
+        return Redirect(Request.Headers["Referer"].ToString());
     }
- 
+
+    // Xóa sản phẩm
     public IActionResult Remove(string id)
     {
-        var cart = GetCartItems();
-        cart.RemoveAll(p => p.ProductId == id);
-        SaveCartSession(cart);
+        var user = HttpContext.Session.GetString("User");
+
+        var item = _context.Cart
+            .FirstOrDefault(x => x.ProductId == id && x.UserEmail == user);
+
+        if (item != null)
+        {
+            _context.Cart.Remove(item);
+            _context.SaveChanges();
+        }
+
         return RedirectToAction("Index");
     }
 
-    // Helper: Lấy giỏ hàng từ Session
-    private List<CartItem> GetCartItems() {
-    var sessionData = HttpContext.Session.GetString("Cart");
-    
-    // Nếu chưa có món nào (null), nó sẽ tạo mới một danh sách rỗng []
-    // Việc trả về new List<CartItem>() giúp Model ở trang Index không bị Null
-    if (string.IsNullOrEmpty(sessionData)) {
-        return new List<CartItem>(); 
-    }
-    
-    return JsonSerializer.Deserialize<List<CartItem>>(sessionData);
-}
+    // =========================
+    // SESSION HELPER
+    // =========================
 
-    // Helper: Lưu giỏ hàng vào Session
-    private void SaveCartSession(List<CartItem> cart) {
-        HttpContext.Session.SetString("Cart", JsonSerializer.Serialize(cart));
+    public int GetCartCount()
+    {
+        var user = HttpContext.Session.GetString("User");
+
+        if (string.IsNullOrEmpty(user))
+            return 0;
+
+        return _context.Cart
+            .Where(x => x.UserEmail == user)
+            .Sum(x => x.Quantity);
     }
 }

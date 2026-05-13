@@ -1,29 +1,36 @@
 {
   "format": 1,
   "restore": {
-    "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj": {}
+    "D:\\laptrinhweb\\web1\\RobloxShop\\RobloxShop.csproj": {}
   },
   "projects": {
-    "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj": {
+    "D:\\laptrinhweb\\web1\\RobloxShop\\RobloxShop.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj",
+        "projectUniqueName": "D:\\laptrinhweb\\web1\\RobloxShop\\RobloxShop.csproj",
         "projectName": "RobloxShop",
-        "projectPath": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/RobloxShop.csproj",
-        "packagesPath": "/Users/mac/.nuget/packages/",
-        "outputPath": "/Users/mac/Downloads/RobloxShop 4/RobloxShop/obj/",
+        "projectPath": "D:\\laptrinhweb\\web1\\RobloxShop\\RobloxShop.csproj",
+        "packagesPath": "C:\\Users\\nguyễn thành nguyên\\.nuget\\packages\\",
+        "outputPath": "D:\\laptrinhweb\\web1\\RobloxShop\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/Users/mac/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\nguyễn thành nguyên\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
+            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -38,10 +45,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "Dapper": {
@@ -50,7 +58,7 @@
             },
             "MailKit": {
               "target": "Package",
-              "version": "[4.15.1, )"
+              "version": "[4.16.0, )"
             },
             "Microsoft.AspNetCore.Authentication.Facebook": {
               "target": "Package",
@@ -108,7 +116,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.103/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
