@@ -37,7 +37,6 @@
     <h4 class="text-white mb-3 fw-bold"><i class="bi bi-star-fill text-warning"></i> DỊCH VỤ NỔI BẬT</h4>
 
     <div class="row g-3">
-<<<<<<< HEAD
         <div class="col-6 col-md-3">
             <div class="card service-card">
                 <div class="position-relative">
@@ -207,41 +206,5 @@
                 </div>
             </div>
         </div>
-=======
-
-        @foreach (var p in Model)
-        {
-            <div class="col-6 col-md-3">
-                <div class="card service-card">
-                    
-                    <div class="position-relative">
-                        <img src="@(p.ImageUrl ?? "/images/service1.png")"
-                             class="card-img-top"
-                             alt="@p.Name">
-
-                        <span class="badge-category">
-                            @(p.Category ?? "Dịch vụ")
-                        </span>
-                    </div>
-
-                    <div class="card-body text-center">
-
-                        <h6 class="card-title fw-bold text-white">
-                            @(p.Name ?? "Không có tên")
-                        </h6>
-
-                        <p class="text-warning fw-bold mb-2" style="font-size: 0.9rem;">
-                            @p.Price.ToString("N0") VNĐ
-                        </p>
-
-                        <a href="/Home/Robux" class="btn btn-buy-now w-100">
-                            MUA NGAY
-                        </a>
-
-                    </div>
-                </div>
-            </div>
-        }
->>>>>>> origin/nguyen
     </div>
 </div>

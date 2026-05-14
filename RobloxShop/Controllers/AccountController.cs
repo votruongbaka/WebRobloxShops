@@ -61,7 +61,7 @@ public IActionResult Buy(int accountId)
 
             return Ok(new { 
                 message = "Mua thành công!", 
-                accountInfo = $"Tài khoản: {acc.Username} | Mật khẩu: {acc.Password}" 
+                accountInfo = $"Tài khoản: {acc.Username} | Mật khẩu: {acc.Password} | Giá: {acc.Price} VNĐ" 
             });
         }
         catch (Exception)
@@ -156,14 +156,6 @@ public IActionResult Buy(int accountId)
             return BadRequest("Mật khẩu không chính xác!");
         }
 
-<<<<<<< HEAD
-        // 6. ĐĂNG KÝ
-        [HttpPost]
-        public IActionResult Register(string username, string phone, string email, string password)
-        {
-            // Code xử lý Register của bạn ở đây...
-            return Ok("Đăng ký thành công!");
-=======
         // REGISTER (Giữ nguyên của Trường
         [HttpPost]
         public IActionResult Register(string username, string phone, string email, string password)
@@ -285,7 +277,6 @@ public IActionResult Buy(int accountId)
             };
             // Thay GoogleDefaults bằng FacebookDefaults
             return Challenge(properties, Microsoft.AspNetCore.Authentication.Facebook.FacebookDefaults.AuthenticationScheme);
->>>>>>> origin/nguyen
         }
     }
 }

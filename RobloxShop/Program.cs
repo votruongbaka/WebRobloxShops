@@ -5,57 +5,49 @@ using RobloxShop.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// --- GIỮ NGUYÊN CÁC DỊCH VỤ CỦA BẠN ---
-
-// 1. MVC & HttpContext
+// --- 1. Cấu hình Database & Services ---
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 
-// 2. Database
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// 3. Session (Dùng thông số 30 phút và tên Cookie của bạn)
+// --- 2. Cấu hình Session ---
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // Giữ nguyên 30p theo code cũ
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
     options.Cookie.Name = ".RobloxShop.Session";
 });
 
-<<<<<<< HEAD
-=======
-// 4. Authentication (Google & Facebook)
->>>>>>> origin/nguyen
+// --- 3. Cấu hình Authentication (Sửa lỗi cú pháp tại đây) ---
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
     options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
 })
-<<<<<<< HEAD
-.AddCookie(options => {
+.AddCookie(options =>
+{
     options.LoginPath = "/Account/Login";
     options.LogoutPath = "/Account/Logout";
-=======
-.AddCookie()
+    options.AccessDeniedPath = "/Account/AccessDenied"; // Nên thêm trang này
+})
 .AddGoogle(options =>
 {
-    options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
-    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
->>>>>>> origin/nguyen
+    options.ClientId = builder.Configuration["Authentication:Google:ClientId"] ?? "";
+    options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"] ?? "";
 })
 .AddFacebook(options =>
 {
-    options.AppId = builder.Configuration["Authentication:Facebook:AppId"];
-    options.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+    options.AppId = builder.Configuration["Authentication:Facebook:AppId"] ?? "";
+    options.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"] ?? "";
 });
 
 var app = builder.Build();
 
-// --- CẤU HÌNH MIDDLEWARE (Sắp xếp lại thứ tự để không lỗi) ---
-
+// --- 4. Cấu hình Middleware Pipeline ---
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -64,18 +56,13 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
 app.UseRouting();
 
-<<<<<<< HEAD
-app.UseSession();        // 1. Session phải có trước
-app.UseAuthentication(); // 2. Rồi mới đến Xác thực
-app.UseAuthorization();  // 3. Cuối cùng là Phân quyền
-=======
-// Thứ tự này là bắt buộc để Session và Auth hoạt động cùng nhau
-app.UseSession();
-app.UseAuthentication();
-app.UseAuthorization();
->>>>>>> origin/nguyen
+// Thứ tự này cực kỳ quan trọng:
+app.UseSession();        // 1. Session trước
+app.UseAuthentication(); // 2. Auth xác định bạn là ai
+app.UseAuthorization();  // 3. Authz xác định bạn được làm gì
 
 app.MapControllerRoute(
     name: "default",

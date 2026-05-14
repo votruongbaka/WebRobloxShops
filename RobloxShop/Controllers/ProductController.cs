@@ -21,7 +21,7 @@ namespace RobloxShop.Controllers
 
             var keywords = key.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-            var query = _context.Products.AsQueryable();
+            var query = _context.Accounts.AsQueryable();
 
 
             foreach (var k in keywords)
@@ -29,7 +29,7 @@ namespace RobloxShop.Controllers
                 var temp = k.Trim();
 
                 query = query.Where(x =>
-                    EF.Functions.Like(x.Name, $"%{temp}%") 
+                    EF.Functions.Like(x.Username, $"%{temp}%") 
                    
                 );
             }

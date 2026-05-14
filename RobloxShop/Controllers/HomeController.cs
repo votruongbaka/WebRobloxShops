@@ -87,8 +87,7 @@ public IActionResult SendContact(string name, string phone, string message)
         private readonly AppDbContext _context;
         public IActionResult Index()
         {
-            var products = _context.Products.ToList();
-            return View(products);
+            return View();
         }
         public IActionResult ChangePassword()
         {

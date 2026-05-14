@@ -24,7 +24,7 @@ public class AdminController : Controller
 
     public IActionResult Products()
     {
-        var products = _context.Products.ToList();
+        var products = _context.Accounts.ToList();
         // CHỈ VIẾT THẾ NÀY THÔI:
         return View(products);
     }
@@ -36,9 +36,9 @@ public class AdminController : Controller
 
     // XỬ LÝ THÊM
     [HttpPost]
-    public IActionResult AddProduct(Product p)
+    public IActionResult AddProduct(account p)
     {
-        _context.Products.Add(p);
+        _context.Accounts.Add(p);
         _context.SaveChanges();
 
         return RedirectToAction("Products");
@@ -48,11 +48,11 @@ public class AdminController : Controller
     [HttpPost]
     public IActionResult DeleteProduct(int id)
     {
-        var p = _context.Products.Find(id);
+        var p = _context.Accounts.Find(id);
 
         if (p != null)
         {
-            _context.Products.Remove(p);
+            _context.Accounts.Remove(p);
             _context.SaveChanges();
         }
 
