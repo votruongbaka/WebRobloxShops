@@ -15,7 +15,7 @@ namespace RobloxShop.Data
         public DbSet<account> Accounts { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<CartItem> Cart { get; set; }
-
+        public DbSet<BankTransaction> BankTransactions { get; set; }
         // Dán 2 dòng mới vào đây nè Trường
         public DbSet<CayThueServices> CayThueServices { get; set; }
         public DbSet<CayThueOrders> CayThueOrders { get; set; }

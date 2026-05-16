@@ -418,141 +418,77 @@
    <div class="modal fade" id="modalNapTien" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg">
-            <div class="modal-header border-0 position-relative justify-content-center">
-                <h5 class="modal-title fw-bold text-primary">Nạp tiền</h5>
+            <div class="modal-header border-0 position-relative justify-content-center pt-4">
+                <h5 class="modal-title fw-bold text-primary">NẠP TIỀN ATM / BANKING</h5>
                 <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            <div class="modal-body p-0">
-                <ul class="nav nav-tabs nav-justified border-bottom" id="myTab" role="tablist">
-                    <li class="nav-item">
-                        <button class="nav-link active fw-bold py-3" data-bs-toggle="tab" data-bs-target="#the-cao">Nạp thẻ cào</button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link fw-bold py-3 text-secondary" data-bs-toggle="tab" data-bs-target="#atm">ATM tự động</button>
-                    </li>
-                </ul>
+            <div class="modal-body p-4">
+                <div class="card bg-light border-0 rounded-4 mb-4 shadow-sm">
+                    <div class="card-body p-4">
+                        <form action="/Payment/CreatePayment" method="post">
+                            <div class="mb-3 text-start">
+                                <label class="form-label fw-bold text-secondary small">Nhập số tiền muốn nạp (VNĐ)</label>
+                                <div class="input-group border rounded-3 overflow-hidden bg-white">
+                                    <span class="input-group-text bg-white border-0 text-muted">₫</span>
+                                    <input type="number" 
+                                           name="amount" 
+                                           class="form-control border-0 py-2 shadow-none" 
+                                           placeholder="Ví dụ: 50000" 
+                                           min="10000" 
+                                           required>
+                                </div>
+                                <div class="form-text text-muted" style="font-size: 11px;">
+                                    * Tối thiểu 10,000đ - Xử lý qua cổng VNPay an toàn.
+                                </div>
+                            </div>
 
-                <div class="tab-content p-4">
-                    <div class="tab-pane fade show active" id="the-cao">
-                        <label class="form-label fw-bold text-secondary small">Nhà cung cấp</label>
-                        <select class="form-select mb-3 py-2">
-                            <option selected>VIETTEL</option>
-                            <option>VINAPHONE</option>
-                            <option>MOBIFONE</option>
-                        </select>
+                            <div class="alert alert-info border-0 small p-3 mb-3" style="background-color: #e7f1ff; color: #004085;">
+                                <p class="fw-bold mb-1"><i class="bi bi-lightning-charge-fill"></i> Nạp tự động:</p>
+                                <ul class="ps-3 mb-0" style="font-size: 11px; list-style-type: '✓ ';">
+                                    <li>Cộng tiền vào tài khoản ngay lập tức.</li>
+                                    <li>Hỗ trợ tất cả ngân hàng & Ví điện tử.</li>
+                                </ul>
+                            </div>
 
-                        <label class="form-label fw-bold text-secondary small">Chọn mệnh giá</label>
-                        <div class="row g-2 mb-3">
-                            <div class="col-4">
-                                <div class="menh-gia-item text-center active">
-                                    <div class="fw-bold">10,000</div>
-                                    <div class="small text-muted">Nhận 100%</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="menh-gia-item text-center">
-                                    <div class="fw-bold">20,000</div>
-                                    <div class="small text-muted">Nhận 100%</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="menh-gia-item text-center ">
-                                    <div class="fw-bold">30,000</div>
-                                    <div class="small text-muted">Nhận 100%</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="menh-gia-item text-center">
-                                    <div class="fw-bold">50,000</div>
-                                    <div class="small text-muted">Nhận 100%</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="menh-gia-item text-center">
-                                    <div class="fw-bold">100,000</div>
-                                    <div class="small text-muted">Nhận 100%</div>
-                                </div>
-                            </div>
-                            <div class="col-4">
-                                <div class="menh-gia-item text-center">
-                                    <div class="fw-bold">200,000</div>
-                                    <div class="small text-muted">Nhận 100%</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <input type="text" class="form-control mb-2 py-2" placeholder="Nhập mã số thẻ của bạn">
-                        <input type="text" class="form-control mb-3 py-2" placeholder="Nhập mã số sê-ri trên thẻ">
-
-                        <p class="text-danger small mb-4 italic">*Chú ý: Nạp thẻ sai mệnh giá mất 100% giá trị thẻ.</p>
-
-                        <button class="btn btn-primary w-100 fw-bold py-2 rounded-3">Nạp ngay</button>
+                            <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-3 shadow-sm">
+                                TIẾP TỤC THANH TOÁN VNPAY
+                            </button>
+                        </form>
                     </div>
                 </div>
-                <div class="tab-pane fade" id="atm">
-    <div class="p-3">
-        <div class="table-responsive rounded-3 border">
-            <table class="table table-borderless mb-0">
-                <thead class="bg-light">
-                    <tr>
-                        <th colspan="2" class="text-center py-3 fw-bold text-dark">Thông tin nạp tiền</th>
-                    </tr>
-                </thead>
-                <tbody class="align-middle">
-                    <tr class="border-bottom">
-                        <td class="ps-3 text-secondary" style="width: 40%;">Nội dung chuyển khoản</td>
-                        <td class="pe-3 fw-bold text-primary d-flex justify-content-between align-items-center">
-                            <span>NAPTIEN 173867</span> <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('NAPTIEN 173867')"></i>
-                        </td>
-                    </tr>
-                    <tr class="border-bottom">
-                        <td class="ps-3 text-secondary">Tên ngân hàng</td>
-                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
-                            <span>Vietcombank</span>
-                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('Vietcombank')"></i>
-                        </td>
-                    </tr>
-                    <tr class="border-bottom">
-                        <td class="ps-3 text-secondary">Số tài khoản</td>
-                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
-                            <span>1035470865</span>
-                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('1035470865')"></i>
-                        </td>
-                    </tr>
-                    <tr class="border-bottom">
-                        <td class="ps-3 text-secondary">Tên tài khoản</td>
-                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
-                            <span>Vo Nhat Truong</span>
-                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('Vo Nhat Truong')"></i>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="ps-3 text-secondary">Chi nhánh</td>
-                        <td class="pe-3 fw-bold d-flex justify-content-between align-items-center">
-                            <span>TP Hồ Chí Minh</span>
-                            <i class="bi bi-copy btn-copy" style="cursor: pointer;" onclick="copyText('TP Hồ Chí Minh')"></i>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
 
-        <div class="text-center my-4">
-            <div class="spinner-border text-primary spinner-border-sm mb-2" role="status"></div>
-            <p class="small text-muted mb-0">Hệ thống đang chờ giao dịch...</p>
-            </div>
+                <div class="d-flex align-items-center my-4">
+                    <hr class="flex-grow-1 text-muted opacity-25">
+                    <span class="mx-3 small text-muted fw-bold">HOẶC CHUYỂN KHOẢN TAY</span>
+                    <hr class="flex-grow-1 text-muted opacity-25">
+                </div>
 
-        <div class="alert alert-warning border-0 small" style="background-color: #fff9e6;">
-            <p class="fw-bold text-danger mb-2">LƯU Ý: Vui lòng chuyển ĐÚNG NỘI DUNG BÊN TRÊN để được cộng tiền vào tài khoản.</p>
-            <ul class="ps-3 mb-0 text-dark" style="list-style-type: '- ';">
-                <li>Hệ thống xử lý tự động cộng số dư sau 1-5 phút.</li>
-                <li>Mở ứng dụng ngân hàng quét mã QR để điền nhanh nội dung.</li>
-                <li>Sau 5 phút không thấy cộng tiền, vui lòng liên hệ <b>CSKH</b>.</li>
-            </ul>
-        </div>
-    </div>
-</div>
+                <div class="table-responsive rounded-3 border">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tbody class="small">
+                            <tr class="border-bottom">
+                                <td class="ps-3 text-secondary py-2">Số tài khoản</td>
+                                <td class="pe-3 fw-bold text-end py-2">1035470865</td>
+                            </tr>
+                            <tr class="border-bottom">
+                                <td class="ps-3 text-secondary py-2">Ngân hàng</td>
+                                <td class="pe-3 text-end py-2">Vietcombank</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 text-secondary py-2">Chủ tài khoản</td>
+                                <td class="pe-3 text-end py-2 text-uppercase fw-bold">VO NHAT TRUONG</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 p-3 rounded-3" style="background-color: #fff8e1; border: 1px dashed #ffe082;">
+                    <p class="small text-dark mb-0" style="font-size: 11px;">
+                        <i class="bi bi-exclamation-triangle-fill text-warning"></i> 
+                        <b>Lưu ý:</b> Nếu chuyển khoản tay, vui lòng ghi đúng nội dung <b>NAPTIEN 173867</b> để được cộng tiền tự động sau 1-5 phút.
+                    </p>
+                </div>
             </div>
         </div>
     </div>
