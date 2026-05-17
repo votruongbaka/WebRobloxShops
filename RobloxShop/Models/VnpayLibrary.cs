@@ -29,33 +29,32 @@ public class VnPayLibrary
     }
 
     public string CreateRequestUrl(string baseUrl, string vnp_HashSecret)
+{
+    StringBuilder data = new StringBuilder();
+    StringBuilder hashData = new StringBuilder();
+
+    // SortedList tự sắp xếp tham số A-Z
+    foreach (KeyValuePair<string, string> kv in _requestData)
     {
-        StringBuilder data = new StringBuilder();
-        StringBuilder hashData = new StringBuilder();
-
-        foreach (KeyValuePair<string, string> kv in _requestData)
+        if (!string.IsNullOrEmpty(kv.Value))
         {
-            if (!string.IsNullOrEmpty(kv.Value))
-            {
-                // 1. Dữ liệu để tạo QueryString (Dùng WebUtility.UrlEncode)
-                data.Append(WebUtility.UrlEncode(kv.Key) + "=" + WebUtility.UrlEncode(kv.Value) + "&");
-                
-                // 2. Dữ liệu để Hash (QUAN TRỌNG: VNPay yêu cầu không được dùng UrlEncode cho phần Hash rawData)
-                // Hoặc nếu có Encode thì dấu cách phải là %20 chứ không phải dấu +
-                hashData.Append(kv.Key + "=" + WebUtility.UrlEncode(kv.Value).Replace("+", "%20") + "&");
-            }
+            // QueryString để gửi đi (Dấu cách thành dấu +)
+            data.Append(WebUtility.UrlEncode(kv.Key) + "=" + WebUtility.UrlEncode(kv.Value) + "&");
+            
+            // Dữ liệu để tạo chữ ký (VNPay yêu cầu dấu cách phải là %20)
+            hashData.Append(kv.Key + "=" + WebUtility.UrlEncode(kv.Value).Replace("+", "%20") + "&");
         }
-
-        string queryString = data.ToString().TrimEnd('&');
-        string rawHash = hashData.ToString().TrimEnd('&');
-        
-        // Tính toán chữ ký dựa trên chuỗi rawHash đã chuẩn hóa
-        string vnp_SecureHash = HmacSHA512(vnp_HashSecret, rawHash);
-        
-        string paymentUrl = baseUrl + "?" + queryString + "&vnp_SecureHash=" + vnp_SecureHash;
-
-        return paymentUrl;
     }
+
+    string queryString = data.ToString().TrimEnd('&');
+    string rawHash = hashData.ToString().TrimEnd('&');
+    
+    // Tạo chữ ký HMACSHA512
+    string vnp_SecureHash = HmacSHA512(vnp_HashSecret, rawHash);
+    
+    // Nối vào URL cuối cùng
+    return baseUrl + "?" + queryString + "&vnp_SecureHash=" + vnp_SecureHash;
+}
 
     public bool ValidateSignature(string inputHash, string secretKey)
     {

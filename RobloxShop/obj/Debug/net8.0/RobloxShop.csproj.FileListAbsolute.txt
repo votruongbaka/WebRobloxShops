@@ -967,3 +967,15 @@ D:/laptrinhweb/web1/RobloxShop/obj/Debug/net8.0/RobloxShop.pdb
 D:/laptrinhweb/web1/RobloxShop/obj/Debug/net8.0/RobloxShop.genruntimeconfig.cache
 D:/laptrinhweb/web1/RobloxShop/obj/Debug/net8.0/ref/RobloxShop.dll
 >>>>>>> origin/nguyen
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/publish/web.config
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/web.config
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/appsettings.Development.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/appsettings.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/publish/appsettings.Development.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/publish/appsettings.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/publish/RobloxShop.deps.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/publish/RobloxShop.runtimeconfig.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/publish/RobloxShop.staticwebassets.endpoints.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/RobloxShop.deps.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/RobloxShop.runtimeconfig.json
+/Users/mac/Downloads/web/WebRobloxShops/RobloxShop/bin/Debug/net8.0/publish/RobloxShop.staticwebassets.endpoints.json
